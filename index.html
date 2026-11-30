@@ -1005,6 +1005,11 @@
     color: #a7f3d0;
     line-height: 1.4;
   }
+  .ohm-slope-pill.warn {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+  }
   .ohm-modal-graph-wrap {
     background: #ffffff;
     border-radius: 14px;
@@ -5078,6 +5083,7 @@ function buildOhmGraphSVG(W = 360, H = 250, isLarge = false) {
   svg += `<text x="${isLarge ? 20 : 13}" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 ${isLarge ? 20 : 13} ${padT + plotH / 2})" font-family="Kanit, sans-serif" font-size="${isLarge ? 13.5 : 10.5}" font-weight="600" fill="#0f172a">${yAxisLbl}</text>`;
 
   let summaryText = 'ยังไม่มีข้อมูลในตาราง • บันทึกอย่างน้อย 2 จุดเพื่อแสดงเส้นแนวโน้มและคำนวณความชัน';
+  let isWarning = false;
 
   // Trendline / Curve fitting
   if (pts.length >= 2) {
@@ -5094,10 +5100,17 @@ function buildOhmGraphSVG(W = 360, H = 250, isLarge = false) {
         summaryText = `<b>ความชัน (Slope = ΔI / ΔV) ≈ ${slope.toFixed(4)} A/V</b> • ความต้านทาน R = 1/Slope ≈ <b>${calcR.toFixed(2)} Ω</b>`;
       }
     } else {
-      // Inverse curve R = avgV / I
+      // Inverse curve R = avgV / I (only if V is kept constant across data points)
       const validV = pts.map(p => p.V).filter(v => v > 0);
       const avgV = validV.length > 0 ? validV.reduce((a, b) => a + b, 0) / validV.length : 0;
-      if (avgV > 0) {
+      const minV = validV.length > 0 ? Math.min(...validV) : 0;
+      const maxV = validV.length > 0 ? Math.max(...validV) : 0;
+      const vTol = Math.max(0.2, avgV * 0.05);
+
+      if (validV.length >= 2 && (maxV - minV) > vTol) {
+        isWarning = true;
+        summaryText = `<b>แจ้งเตือน: ค่า V ในตารางไม่คงที่ (${minV.toFixed(1)}–${maxV.toFixed(1)} V)</b> จึงซ่อนเส้นประ • กราฟ R–I ต้องคุมความต่างศักย์ V ให้คงที่แล้วปรับเฉพาะค่า R (หรือสลับไปดูกราฟ I–V แทน)`;
+      } else if (avgV > 0) {
         let pathD = '';
         const samples = 50;
         const minI = Math.max(maxX * 0.04, avgV / maxY);
@@ -5127,7 +5140,7 @@ function buildOhmGraphSVG(W = 360, H = 250, isLarge = false) {
     }
   });
 
-  return { svg, summaryText };
+  return { svg, summaryText, isWarning };
 }
 
 function renderOhmGraph() {
@@ -5136,14 +5149,20 @@ function renderOhmGraph() {
     const res = buildOhmGraphSVG(360, 250, false);
     miniSvg.innerHTML = res.svg;
     const info = document.getElementById('ohmSlopeInfo');
-    if (info) info.innerHTML = res.summaryText;
+    if (info) {
+      info.innerHTML = res.summaryText;
+      info.classList.toggle('warn', !!res.isWarning);
+    }
   }
   if (state.ohmModalOpen) {
     const modalSvg = document.getElementById('ohmGraphModalSvg');
     const resLarge = buildOhmGraphSVG(760, 440, true);
     if (modalSvg) modalSvg.innerHTML = resLarge.svg;
     const modalInfo = document.getElementById('ohmModalSlopeInfo');
-    if (modalInfo) modalInfo.innerHTML = resLarge.summaryText;
+    if (modalInfo) {
+      modalInfo.innerHTML = resLarge.summaryText;
+      modalInfo.classList.toggle('warn', !!resLarge.isWarning);
+    }
   }
 }
 
