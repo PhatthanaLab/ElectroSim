@@ -1341,7 +1341,7 @@
     <div class="brand-logo"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" stroke="#ffffff"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(255,255,255,0.2)"/></svg></div>
     <div>
       <div class="brand-title">Phatthana Lab</div>
-      <div class="brand-sub">จำลองวงจรไฟฟ้า • มัลติมิเตอร์เข็ม • ลวดตัวต้านทาน</div>
+      <div class="brand-sub">สำหรับเรียนรู้เรื่องแบบจำลองวงจรไฟฟ้า</div>
     </div>
   </div>
 
@@ -1457,6 +1457,63 @@
         </div>
         <div class="comp-name">ลวดนิโครม</div>
         <div class="comp-hint">ปรับ L, d • R สูง</div>
+      </div>
+    </div>
+
+    <div class="section-label"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg> ชิ้นส่วนอิเล็กทรอนิกส์</div>
+    <div class="comp-grid">
+      <div class="comp-card" onclick="addComponentFromDock('led')">
+        <div class="comp-icon">
+          <svg viewBox="0 0 54 40" width="42" height="30">
+            <path d="M18 24 L18 14 A9 9 0 0 1 36 14 L36 24 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+            <rect x="15" y="24" width="24" height="4" rx="1.5" fill="#dc2626"/>
+            <line x1="22" y1="28" x2="22" y2="36" stroke="#cbd5e1" stroke-width="2.2"/>
+            <line x1="32" y1="28" x2="32" y2="34" stroke="#cbd5e1" stroke-width="2.2"/>
+            <path d="M38 10 L44 4 M41 15 L47 9" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="comp-name">หลอด LED</div>
+        <div class="comp-hint">มีขั้ว +/− • เปลี่ยนสีได้</div>
+      </div>
+
+      <div class="comp-card" onclick="addComponentFromDock('diode')">
+        <div class="comp-icon">
+          <svg viewBox="0 0 60 36" width="46" height="30">
+            <line x1="4" y1="18" x2="56" y2="18" stroke="#94a3b8" stroke-width="3"/>
+            <rect x="15" y="10" width="30" height="16" rx="3" fill="#18181b" stroke="#64748b" stroke-width="1.6"/>
+            <rect x="36" y="10.5" width="5" height="15" fill="#cbd5e1"/>
+          </svg>
+        </div>
+        <div class="comp-name">ไดโอด (Diode)</div>
+        <div class="comp-hint">ยอมให้ไฟไหลทางเดียว</div>
+      </div>
+
+      <div class="comp-card" onclick="addComponentFromDock('capacitor')">
+        <div class="comp-icon">
+          <svg viewBox="0 0 60 40" width="46" height="30">
+            <line x1="4" y1="20" x2="23" y2="20" stroke="#94a3b8" stroke-width="2.8"/>
+            <line x1="37" y1="20" x2="56" y2="20" stroke="#94a3b8" stroke-width="2.8"/>
+            <rect x="18" y="8" width="24" height="24" rx="4" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/>
+            <rect x="34" y="8" width="6" height="24" rx="1" fill="#e2e8f0" opacity="0.85"/>
+            <text x="26" y="23" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">µF</text>
+          </svg>
+        </div>
+        <div class="comp-name">ตัวเก็บประจุ</div>
+        <div class="comp-hint">เก็บ-คายประจุได้</div>
+      </div>
+
+      <div class="comp-card" onclick="addComponentFromDock('transistor')">
+        <div class="comp-icon">
+          <svg viewBox="0 0 56 42" width="44" height="32">
+            <path d="M16 14 A12 12 0 0 1 40 14 L40 24 L16 24 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+            <text x="28" y="20" font-size="7.5" font-weight="700" fill="#38bdf8" text-anchor="middle">NPN</text>
+            <line x1="20" y1="24" x2="16" y2="37" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="28" y1="24" x2="28" y2="37" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="36" y1="24" x2="40" y2="37" stroke="#cbd5e1" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="comp-name">ทรานซิสเตอร์</div>
+        <div class="comp-hint">NPN (B, C, E)</div>
       </div>
     </div>
 
@@ -1614,6 +1671,44 @@
           <stop offset="50%" stop-color="#f8fafc"/>
           <stop offset="100%" stop-color="#94a3b8"/>
         </linearGradient>
+        <linearGradient id="metalPinV" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94a3b8"/>
+          <stop offset="45%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#64748b"/>
+        </linearGradient>
+        <linearGradient id="metalPinH" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#94a3b8"/>
+          <stop offset="45%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#475569"/>
+        </linearGradient>
+        <linearGradient id="diodeBodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#475569"/>
+          <stop offset="28%" stop-color="#1e293b"/>
+          <stop offset="70%" stop-color="#09090b"/>
+          <stop offset="100%" stop-color="#334155"/>
+        </linearGradient>
+        <linearGradient id="silverBandGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc"/>
+          <stop offset="40%" stop-color="#cbd5e1"/>
+          <stop offset="85%" stop-color="#64748b"/>
+          <stop offset="100%" stop-color="#e2e8f0"/>
+        </linearGradient>
+        <linearGradient id="capSleeveGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b82f6"/>
+          <stop offset="25%" stop-color="#1d4ed8"/>
+          <stop offset="75%" stop-color="#1e3a8a"/>
+          <stop offset="100%" stop-color="#172554"/>
+        </linearGradient>
+        <linearGradient id="capStripeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc"/>
+          <stop offset="50%" stop-color="#cbd5e1"/>
+          <stop offset="100%" stop-color="#94a3b8"/>
+        </linearGradient>
+        <linearGradient id="trBodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="45%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
       </defs>
       <g id="layerComponents"></g>
       <g id="layerWires"></g>
@@ -1635,6 +1730,9 @@
       <div class="insp-top-row">
         <div class="insp-title" id="inspTitle"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> ปรับค่าอุปกรณ์</div>
         <div class="insp-actions">
+          <button class="btn-pill" id="inspRotateBtn" style="padding:4px 10px; border-color:rgba(56,189,248,0.45); color:#bae6fd;" onclick="rotateSelectedComponent()" title="หมุนอุปกรณ์ 90° (คีย์ลัด R)">
+            <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M21 13a9 9 0 1 1-3-7.7L21 8"/></svg> หมุน 90°
+          </button>
           <button class="btn-pill" id="inspZoomBtn" style="display:none; background:#0284c7; border-color:#38bdf8; color:#fff; padding:4px 10px;" onclick="openSelectedMeterModal()">
             <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> ซูมหน้าปัดเข็ม
           </button>
@@ -2193,8 +2291,37 @@ function getComponentTerminals(comp) {
         { id: 'neg', label: 'COM (−)', x: -34, y: 74, color: '#18181b', isNeg: true },
         { id: 'pos', label: '+ VΩmA',  x: 34,  y: 74, color: '#ef4444' }
       ];
+    case 'led':
+      return [
+        { id: 'pos', label: '+', x: -42, y: 26, color: '#ef4444' },
+        { id: 'neg', label: '−', x: 42,  y: 26, color: '#18181b' }
+      ];
+    case 'diode':
+      return [
+        { id: 'pos', label: '+', x: -58, y: 0, color: '#ef4444' },
+        { id: 'neg', label: '−', x: 58,  y: 0, color: '#18181b' }
+      ];
+    case 'capacitor':
+      return [
+        { id: 'pos', label: '+', x: -54, y: 0, color: '#ef4444' },
+        { id: 'neg', label: '−', x: 54,  y: 0, color: '#18181b' }
+      ];
+    case 'transistor':
+      return [
+        { id: 'b', label: 'B', x: -52, y: 0,   color: '#38bdf8' },
+        { id: 'c', label: 'C', x: 46,  y: -26, color: '#ef4444' },
+        { id: 'e', label: 'E', x: 46,  y: 26,  color: '#18181b' }
+      ];
   }
   return [];
+}
+
+function rotateLocalPoint(x, y, deg) {
+  const r = ((deg || 0) % 360 + 360) % 360;
+  if (r === 90)  return { x: -y, y: x };
+  if (r === 180) return { x: -x, y: -y };
+  if (r === 270) return { x: y, y: -x };
+  return { x, y };
 }
 
 function getTerminalWorldPos(compId, termId) {
@@ -2202,13 +2329,15 @@ function getTerminalWorldPos(compId, termId) {
   if (!comp) return { x: 0, y: 0 };
   const t = getComponentTerminals(comp).find(tm => tm.id === termId);
   if (!t) return { x: comp.x, y: comp.y };
-  return { x: comp.x + t.x, y: comp.y + t.y };
+  const rp = rotateLocalPoint(t.x, t.y, comp.rotation || 0);
+  return { x: comp.x + rp.x, y: comp.y + rp.y };
 }
 
 function createComponentObject(type, x, y, opts = {}) {
   const id = 'c' + (state.nextId++);
   const base = {
     id, type, x, y,
+    rotation: opts.rotation ?? 0,
     current: 0,
     voltage: 0,
     power: 0,
@@ -2240,6 +2369,23 @@ function createComponentObject(type, x, y, opts = {}) {
     base.sensingTarget = '';
     base.probeX = opts.probeX ?? (x + 92);
     base.probeY = opts.probeY ?? (y - 36);
+  } else if (type === 'led') {
+    base.ledColor = opts.ledColor ?? 'red';
+    base.forwardVoltage = opts.forwardVoltage ?? 2.0;
+    base.conducting = false;
+  } else if (type === 'diode') {
+    base.forwardVoltage = opts.forwardVoltage ?? 0.7;
+    base.conducting = false;
+  } else if (type === 'capacitor') {
+    base.capacitanceUf = opts.capacitanceUf ?? 1000;
+    base.capVoltage = opts.capVoltage ?? 0;
+  } else if (type === 'transistor') {
+    base.trType = opts.trType ?? 'NPN';
+    base.beta = opts.beta ?? 50;
+    base.baseCurrent = 0;
+    base.collectorCurrent = 0;
+    base.emitterCurrent = 0;
+    base.isOn = false;
   }
   return base;
 }
@@ -2398,7 +2544,14 @@ function runMNASolve(resistors, vSources, numNodes) {
   return gaussianSolve(A, b);
 }
 
-function solveCircuit() {
+const LED_COLORS = {
+  red:    { name: 'แดง',    fill: '#ef4444', glow: '#f87171', vf: 2.0 },
+  green:  { name: 'เขียว',  fill: '#22c55e', glow: '#4ade80', vf: 2.2 },
+  blue:   { name: 'น้ำเงิน', fill: '#3b82f6', glow: '#60a5fa', vf: 3.0 },
+  yellow: { name: 'เหลือง', fill: '#eab308', glow: '#fde047', vf: 2.1 }
+};
+
+function solveCircuit(dtSec = 0) {
   state.simAlerts = [];
 
   for (const c of state.components) {
@@ -2412,6 +2565,12 @@ function solveCircuit() {
       c.activeRange = detectMeterActiveRange(c);
     } else if (c.type === 'wire_resistor') {
       c.resistance = computeWireResistance(c).R;
+    } else if (c.type === 'led') {
+      c.forwardVoltage = (LED_COLORS[c.ledColor] || LED_COLORS.red).vf;
+    } else if (c.type === 'transistor') {
+      c.baseCurrent = 0;
+      c.collectorCurrent = 0;
+      c.emitterCurrent = 0;
     }
   }
   for (const w of state.wires) w.current = 0;
@@ -2444,53 +2603,184 @@ function solveCircuit() {
     return rootToNode.get(r);
   }
 
-  const resistors = [];
-  const vSources = [];
+  const baseResistors = [];
+  const baseVSources = [];
   const ohmMeters = [];
+  const diodes = [];
+  const capacitors = [];
+  const transistors = [];
 
   for (const c of state.components) {
     if (c.type === 'battery') {
-      vSources.push({ nPos: getNode(c.id, 'pos'), nNeg: getNode(c.id, 'neg'), V: c.voltageSetting, rInt: 0.01, comp: c });
+      baseVSources.push({ nPos: getNode(c.id, 'pos'), nNeg: getNode(c.id, 'neg'), V: c.voltageSetting, rInt: 0.01, comp: c, kind: 'battery' });
     } else if (c.type === 'resistor' || c.type === 'bulb' || c.type === 'wire_resistor') {
-      resistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: Math.max(0.001, c.resistance), comp: c });
+      baseResistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: Math.max(0.001, c.resistance), comp: c });
     } else if (c.type === 'switch') {
-      resistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: c.closed ? 0.005 : 1e9, comp: c });
+      baseResistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: c.closed ? 0.005 : 1e9, comp: c });
     } else if (c.type === 'ammeter' && c.activeRange) {
-      resistors.push({ n1: getNode(c.id, c.activeRange), n2: getNode(c.id, 'neg'), R: 0.02, comp: c });
+      baseResistors.push({ n1: getNode(c.id, c.activeRange), n2: getNode(c.id, 'neg'), R: 0.02, comp: c });
     } else if (c.type === 'voltmeter' && c.activeRange) {
-      resistors.push({ n1: getNode(c.id, c.activeRange), n2: getNode(c.id, 'neg'), R: 1e7, comp: c });
+      baseResistors.push({ n1: getNode(c.id, c.activeRange), n2: getNode(c.id, 'neg'), R: 1e7, comp: c });
     } else if (c.type === 'multimeter') {
       const rg = MULTIMETER_RANGES.find(r => r.id === c.mmRange) || MULTIMETER_RANGES[0];
       const nPos = getNode(c.id, 'pos');
       const nNeg = getNode(c.id, 'neg');
       if (rg.group === 'DCV') {
-        resistors.push({ n1: nPos, n2: nNeg, R: 1e7, comp: c, rg });
+        baseResistors.push({ n1: nPos, n2: nNeg, R: 1e7, comp: c, rg });
       } else if (rg.group === 'DCA') {
-        resistors.push({ n1: nPos, n2: nNeg, R: 0.02, comp: c, rg });
+        baseResistors.push({ n1: nPos, n2: nNeg, R: 0.02, comp: c, rg });
       } else if (rg.group === 'OHM') {
         ohmMeters.push({ comp: c, rg, nPos, nNeg });
       }
+    } else if (c.type === 'led' || c.type === 'diode') {
+      diodes.push({ comp: c, nPos: getNode(c.id, 'pos'), nNeg: getNode(c.id, 'neg'), vf: c.forwardVoltage, rd: c.type === 'led' ? 15 : 5, on: !!c.conducting });
+    } else if (c.type === 'capacitor') {
+      capacitors.push({ comp: c, nPos: getNode(c.id, 'pos'), nNeg: getNode(c.id, 'neg') });
+    } else if (c.type === 'transistor') {
+      transistors.push({ comp: c, nB: getNode(c.id, 'b'), nC: getNode(c.id, 'c'), nE: getNode(c.id, 'e'), beOn: !!c.isOn, rCE: c.isOn ? 5 : 1e8 });
     }
   }
 
-  // PASS 1: Solve Main Powered Circuit (Batteries)
-  const xMain = runMNASolve(resistors, vSources, numNodes);
-  if (xMain) {
-    for (let k = 0; k < vSources.length; k++) {
-      const vs = vSources[k];
-      const I = -xMain[numNodes + k];
-      vs.comp.voltage = xMain[vs.nPos] - xMain[vs.nNeg];
-      vs.comp.current = I;
-      if (Math.abs(I) > 30) {
-        vs.comp.status = 'short';
-        state.simAlerts.push('ไฟฟ้าลัดวงจร! กระแสไฟสูงเกินไป ตรวจสอบการต่อสายไฟหรือแอมมิเตอร์');
+  // PASS 1: Iterative MNA for Non-Linear Components (LED, Diode, Capacitor, Transistor)
+  const hasNonLinear = diodes.length > 0 || transistors.length > 0;
+  const maxIter = hasNonLinear ? 5 : 1;
+  let xMain = null;
+  let finalResistors = baseResistors;
+  let finalVSources = baseVSources;
+
+  // Effective step for Capacitor companion model (visual speed: 1000µF * 100Ω ~ 1s visually)
+  const dtCap = dtSec > 0 ? dtSec : 0.05;
+
+  for (let iter = 0; iter < maxIter; iter++) {
+    const resistors = [...baseResistors];
+    const vSources = [...baseVSources];
+
+    // Add Capacitors as Companion Voltage Sources (V = capVoltage, rInt = dt / C_eff)
+    for (const cap of capacitors) {
+      const cFarad = Math.max(1e-6, (cap.comp.capacitanceUf / 1e6) * 10); // 10x time stretch for clear classroom observation
+      const rEq = Math.max(0.5, dtCap / cFarad);
+      vSources.push({ nPos: cap.nPos, nNeg: cap.nNeg, V: cap.comp.capVoltage, rInt: rEq, comp: cap.comp, kind: 'capacitor', cFarad });
+    }
+
+    // Add Diodes & LEDs
+    for (const d of diodes) {
+      if (d.on) {
+        vSources.push({ nPos: d.nPos, nNeg: d.nNeg, V: d.vf, rInt: d.rd, comp: d.comp, kind: 'diode', dRef: d });
+      } else {
+        resistors.push({ n1: d.nPos, n2: d.nNeg, R: 1e8, comp: d.comp, kind: 'diode_off', dRef: d });
       }
     }
 
-    for (const r of resistors) {
+    // Add Transistors (NPN & PNP BJT)
+    for (const tr of transistors) {
+      const isPNP = tr.comp.trType === 'PNP';
+      const nDiodePos = isPNP ? tr.nE : tr.nB;
+      const nDiodeNeg = isPNP ? tr.nB : tr.nE;
+      if (tr.beOn) {
+        vSources.push({ nPos: nDiodePos, nNeg: nDiodeNeg, V: 0.65, rInt: 40, comp: tr.comp, kind: 'tr_be', trRef: tr });
+      } else {
+        resistors.push({ n1: nDiodePos, n2: nDiodeNeg, R: 1e8, comp: tr.comp, kind: 'tr_be_off', trRef: tr });
+      }
+      resistors.push({ n1: isPNP ? tr.nE : tr.nC, n2: isPNP ? tr.nC : tr.nE, R: tr.rCE, comp: tr.comp, kind: 'tr_ce', trRef: tr });
+    }
+
+    xMain = runMNASolve(resistors, vSources, numNodes);
+    finalResistors = resistors;
+    finalVSources = vSources;
+    if (!xMain || !hasNonLinear) break;
+
+    let stateChanged = false;
+    for (const d of diodes) {
+      const vDrop = xMain[d.nPos] - xMain[d.nNeg];
+      if (!d.on && vDrop > d.vf) { d.on = true; stateChanged = true; }
+      else if (d.on) {
+        const vsIdx = vSources.findIndex(v => v.dRef === d);
+        const iFwd = vsIdx >= 0 ? xMain[numNodes + vsIdx] : 0;
+        if (iFwd < -1e-6) { d.on = false; stateChanged = true; }
+      }
+    }
+    for (const tr of transistors) {
+      const isPNP = tr.comp.trType === 'PNP';
+      const vFwd = isPNP ? (xMain[tr.nE] - xMain[tr.nB]) : (xMain[tr.nB] - xMain[tr.nE]);
+      const vMain = isPNP ? (xMain[tr.nE] - xMain[tr.nC]) : (xMain[tr.nC] - xMain[tr.nE]);
+      let iB = 0;
+      if (!tr.beOn && vFwd > 0.65) {
+        tr.beOn = true; stateChanged = true;
+      } else if (tr.beOn) {
+        const vsIdx = vSources.findIndex(v => v.trRef === tr);
+        iB = vsIdx >= 0 ? xMain[numNodes + vsIdx] : 0;
+        if (iB < -1e-6) { tr.beOn = false; iB = 0; stateChanged = true; }
+      }
+      const nextRCE = (tr.beOn && iB > 0.00005 && vMain > 0.05)
+        ? Math.max(2, Math.min(1e6, vMain / Math.max(1e-6, iB * tr.comp.beta)))
+        : 1e8;
+      if (Math.abs(Math.log10(nextRCE) - Math.log10(tr.rCE)) > 0.15) {
+        tr.rCE = nextRCE;
+        stateChanged = true;
+      }
+    }
+    if (!stateChanged) break;
+  }
+
+  if (xMain) {
+    for (let k = 0; k < finalVSources.length; k++) {
+      const vs = finalVSources[k];
+      const iLeavingSource = -xMain[numNodes + k]; // + when discharging/supplying
+      const iEnteringPos = xMain[numNodes + k];    // + when charging/forward-biased
+      const vAcross = xMain[vs.nPos] - xMain[vs.nNeg];
+
+      if (vs.kind === 'battery') {
+        vs.comp.voltage = vAcross;
+        vs.comp.current = iLeavingSource;
+        if (Math.abs(iLeavingSource) > 30) {
+          vs.comp.status = 'short';
+          state.simAlerts.push('ไฟฟ้าลัดวงจร! กระแสไฟสูงเกินไป ตรวจสอบการต่อสายไฟหรือแอมมิเตอร์');
+        }
+      } else if (vs.kind === 'capacitor') {
+        vs.comp.voltage = vAcross;
+        vs.comp.current = iEnteringPos;
+        if (dtSec > 0) {
+          const dv = (iEnteringPos * dtSec) / vs.cFarad;
+          vs.comp.capVoltage = Math.max(-50, Math.min(50, vs.comp.capVoltage + dv));
+          if (Math.abs(vs.comp.capVoltage) < 0.002 && Math.abs(iEnteringPos) < 1e-5) vs.comp.capVoltage = 0;
+        }
+      } else if (vs.kind === 'diode') {
+        vs.comp.voltage = vAcross;
+        vs.comp.current = Math.max(0, iEnteringPos);
+        vs.comp.conducting = iEnteringPos > 0.0002;
+        vs.comp.power = Math.abs(vAcross * vs.comp.current);
+        if (vs.comp.type === 'led' && vs.comp.current > 0.12) {
+          vs.comp.status = 'overload';
+          state.simAlerts.push('กระแสผ่านหลอด LED สูงเกินไป! ควรต่อตัวต้านทานอนุกรมเพื่อจำกัดกระแส');
+        }
+      } else if (vs.kind === 'tr_be') {
+        vs.comp.baseCurrent = Math.max(0, iEnteringPos);
+        vs.comp.isOn = iEnteringPos > 0.00005;
+      }
+    }
+
+    for (const r of finalResistors) {
       const vDrop = xMain[r.n1] - xMain[r.n2];
       const I = vDrop / r.R;
       const c = r.comp;
+
+      if (r.kind === 'diode_off') {
+        c.voltage = vDrop;
+        c.current = 0;
+        c.conducting = false;
+        continue;
+      } else if (r.kind === 'tr_be_off') {
+        c.baseCurrent = 0;
+        c.isOn = false;
+        continue;
+      } else if (r.kind === 'tr_ce') {
+        c.collectorCurrent = Math.max(0, I);
+        c.emitterCurrent = c.baseCurrent + c.collectorCurrent;
+        c.current = c.collectorCurrent;
+        c.voltage = vDrop;
+        continue;
+      }
+
       c.voltage = vDrop;
       c.current = I;
       c.power = Math.abs(vDrop * I);
@@ -2512,16 +2802,14 @@ function solveCircuit() {
   for (const om of ohmMeters) {
     const c = om.comp;
     const rg = om.rg;
-    // Check if probes are connected at all
     const posHasWire = state.wires.some(w => (w.from.compId === c.id && w.from.termId === 'pos') || (w.to.compId === c.id && w.to.termId === 'pos'));
     const negHasWire = state.wires.some(w => (w.from.compId === c.id && w.from.termId === 'neg') || (w.to.compId === c.id && w.to.termId === 'neg'));
     if (!posHasWire || !negHasWire) {
       c.measuredOhms = Infinity;
-      c.targetFraction = 0; // Left = Infinity
+      c.targetFraction = 0;
       continue;
     }
 
-    // Check if there is live external voltage across probes
     if (xMain) {
       const liveV = Math.abs(xMain[om.nPos] - xMain[om.nNeg]);
       if (liveV > 0.05) {
@@ -2532,13 +2820,11 @@ function solveCircuit() {
       }
     }
 
-    // Build passive network + internal 1.5V Ohmmeter test source with R_mid = 20 * mult
     const rMid = 20 * rg.mult;
     const testSources = [{ nPos: om.nPos, nNeg: om.nNeg, V: 1.5, rInt: rMid }];
-    // Add existing batteries as 0V closed paths only if connected (wait: if battery is 0V it's 0.01 ohm)
-    const xOhm = runMNASolve(resistors, testSources, numNodes);
+    const xOhm = runMNASolve(baseResistors, testSources, numNodes);
     if (xOhm) {
-      const I_test = -xOhm[numNodes]; // Current leaving internal 1.5V source
+      const I_test = -xOhm[numNodes];
       if (I_test <= 1e-9) {
         c.measuredOhms = Infinity;
         c.targetFraction = 0;
@@ -2546,8 +2832,6 @@ function solveCircuit() {
         const rTotal = 1.5 / I_test;
         const rExt = Math.max(0, rTotal - rMid);
         c.measuredOhms = rExt;
-        // Authentic analog ohmmeter deflection: frac = R_mid / (R_mid + R_ext)
-        // R_ext = 0 -> frac = 1.0 (rightmost 0 Ω), R_ext = R_mid -> frac = 0.5 (center), R_ext = ∞ -> frac = 0 (leftmost ∞)
         c.targetFraction = Math.max(0, Math.min(1, rMid / (rMid + rExt)));
       }
     }
@@ -2708,9 +2992,14 @@ function computeWireVisualCurrents() {
     } else if ((c.type === 'ammeter' || c.type === 'voltmeter') && c.activeRange) {
       addI(c.id, c.activeRange, -c.current);
       addI(c.id, 'neg', c.current);
-    } else if (c.type === 'multimeter') {
+    } else if (c.type === 'multimeter' || c.type === 'led' || c.type === 'diode' || c.type === 'capacitor') {
       addI(c.id, 'pos', -c.current);
       addI(c.id, 'neg', c.current);
+    } else if (c.type === 'transistor') {
+      const sign = c.trType === 'PNP' ? -1 : 1;
+      addI(c.id, 'b', -c.baseCurrent * sign);
+      addI(c.id, 'c', -c.collectorCurrent * sign);
+      addI(c.id, 'e', c.emitterCurrent * sign);
     }
   }
 
@@ -2998,17 +3287,21 @@ function renderAll() {
 function getTerminalExitVector(compId, termId) {
   const comp = state.components.find(c => c.id === compId);
   if (!comp) return { dx: 0, dy: 0.6, pull: 35 };
+  let dx = 0, dy = 0.5, pull = 28;
   if (comp.type === 'ammeter' || comp.type === 'voltmeter' || comp.type === 'multimeter') {
-    // ช่องเสียบอยู่ด้านล่างของมิเตอร์ ให้สายไฟห้อยลงด้านล่างก่อนโค้ง จะไม่บังหน้าปัดเข็มและเห็นช่องเสียบชัดเจน
-    return { dx: 0, dy: 1, pull: 68 };
+    dx = 0; dy = 1; pull = 68;
+  } else if (comp.type === 'battery') {
+    dx = 1; dy = 0.15; pull = 44;
+  } else if (comp.type === 'resistor' || comp.type === 'wire_resistor' || comp.type === 'bulb' || comp.type === 'switch' || comp.type === 'diode' || comp.type === 'capacitor' || comp.type === 'led') {
+    const isLeft = (termId === 'a' || termId === 'pos');
+    dx = isLeft ? -0.35 : 0.35; dy = 0.55; pull = 34;
+  } else if (comp.type === 'transistor') {
+    if (termId === 'b') { dx = -1; dy = 0; pull = 36; }
+    else if (termId === 'c') { dx = 0.8; dy = -0.4; pull = 34; }
+    else { dx = 0.8; dy = 0.4; pull = 34; }
   }
-  if (comp.type === 'battery') {
-    return { dx: 1, dy: 0.15, pull: 44 };
-  }
-  if (comp.type === 'resistor' || comp.type === 'wire_resistor' || comp.type === 'bulb' || comp.type === 'switch') {
-    return termId === 'a' ? { dx: -0.35, dy: 0.55, pull: 34 } : { dx: 0.35, dy: 0.55, pull: 34 };
-  }
-  return { dx: 0, dy: 0.5, pull: 28 };
+  const rv = rotateLocalPoint(dx, dy, comp.rotation || 0);
+  return { dx: rv.x, dy: rv.y, pull };
 }
 
 function getWireBezier(fromRef, toRef, customP2 = null) {
@@ -3157,9 +3450,137 @@ function renderComponents() {
           สวิตช์: ${c.closed ? 'ปิดวงจร (ON)' : 'เปิดวงจร (OFF)'}
         </text>`;
     } else if (c.type === 'junction') {
+      // มีขอบนอกสีเข้มพร้อมปุ่มจับด้านบน ทำให้ลากย้ายจุดแยกสายไฟได้ง่าย ส่วนจุดสีส้มตรงกลางใช้แตะต่อสายไฟ
       body = `
-        <circle class="comp-selection-ring" cx="0" cy="0" r="18" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <circle cx="0" cy="0" r="11" fill="#f59e0b" stroke="#78350f" stroke-width="2.5" filter="url(#dropShadow)"/>`;
+        <circle class="comp-selection-ring" cx="0" cy="0" r="24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <g filter="url(#dropShadow)">
+          <circle cx="0" cy="0" r="19" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <circle cx="0" cy="-14" r="1.5" fill="#94a3b8"/>
+          <circle cx="-4" cy="-13.2" r="1.3" fill="#94a3b8"/>
+          <circle cx="4" cy="-13.2" r="1.3" fill="#94a3b8"/>
+          <circle cx="0" cy="0" r="10" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+        </g>`;
+    } else if (c.type === 'led') {
+      const lc = LED_COLORS[c.ledColor] || LED_COLORS.red;
+      const glow = c.conducting ? Math.min(1, Math.pow(c.current / 0.025, 0.48)) : 0;
+      const domeFill = glow > 0.05 ? lc.glow : lc.fill;
+      body = `
+        <rect class="comp-selection-ring" x="-52" y="-56" width="104" height="104" rx="16" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
+        ${glow > 0.05 ? `<circle cx="0" cy="-19" r="${26 + glow * 26}" fill="${lc.glow}" opacity="${(glow * 0.72).toFixed(2)}" filter="url(#bulbGlow)" pointer-events="none"/>` : ''}
+        <g filter="url(#dropShadow)">
+          <!-- Mounting PCB Base -->
+          <rect x="-44" y="13" width="88" height="24" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <rect x="-38" y="16" width="76" height="18" rx="5" fill="#334155"/>
+          <!-- Metallic Bent Legs -->
+          <path d="M -10 8 L -10 22 L -42 26" fill="none" stroke="url(#metalPinH)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 10 8 L 10 22 L 42 26" fill="none" stroke="url(#metalPinH)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Epoxy LED Dome with Internal Anvil & Cup -->
+          <path d="M -16 4 L -16 -18 A 16 16 0 0 1 16 -18 L 16 4 Z" fill="${domeFill}" fill-opacity="${glow > 0.05 ? 0.94 : 0.68}" stroke="#1e293b" stroke-width="2"/>
+          <!-- Internal Lead Frame (Anode post & Cathode cup) -->
+          <path d="M -7 4 L -7 -12 L -3 -15" fill="none" stroke="#cbd5e1" stroke-width="2.2" opacity="0.8"/>
+          <polygon points="2,-14 10,-14 8,-6 4,-6" fill="#cbd5e1" opacity="0.82"/>
+          <line x1="6" y1="-6" x2="6" y2="4" stroke="#cbd5e1" stroke-width="2.2" opacity="0.8"/>
+          ${glow > 0.05 ? `<circle cx="0" cy="-14" r="5" fill="#ffffff" opacity="0.9"/>` : ''}
+          <!-- Glossy Specular Highlight -->
+          <path d="M -11 -22 A 11 11 0 0 1 -2 -30" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          <ellipse cx="-8" cy="-12" rx="2.5" ry="6" fill="#ffffff" opacity="0.35"/>
+          <!-- Flanged Base Rim -->
+          <rect x="-20" y="2" width="40" height="6.5" rx="2.5" fill="${lc.fill}" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="-26" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f87171">+</text>
+          <text x="26" y="29" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e2e8f0">−</text>
+        </g>
+        <text x="0" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="${c.status === 'overload' ? '#dc2626' : '#334155'}">LED ${lc.name} (${c.conducting ? (c.current * 1000).toFixed(0) + 'mA' : 'ดับ'})</text>`;
+    } else if (c.type === 'diode') {
+      body = `
+        <rect class="comp-selection-ring" x="-68" y="-28" width="136" height="64" rx="14" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
+        <g filter="url(#dropShadow)">
+          <!-- Metallic Axial Leads -->
+          <line x1="-58" y1="0" x2="58" y2="0" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="-58" y1="0" x2="58" y2="0" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="-58" y1="-1" x2="58" y2="-1" stroke="#f8fafc" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+          <!-- Glossy Cylindrical Epoxy Package (1N4007 style) -->
+          <rect x="-35" y="-15" width="70" height="30" rx="6" fill="url(#diodeBodyGrad)" stroke="#09090b" stroke-width="2"/>
+          <!-- Metallic Silver Cathode Band -->
+          <rect x="16" y="-14" width="10" height="28" fill="url(#silverBandGrad)"/>
+          <!-- Top Gloss Highlight -->
+          <line x1="-30" y1="-10" x2="29" y2="-10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.24"/>
+          <!-- Subtle Etched Symbol -->
+          <polygon points="-14,-6 4,0 -14,6" fill="${c.conducting ? '#34d399' : '#94a3b8'}" opacity="0.9"/>
+          <line x1="6" y1="-6.5" x2="6" y2="6.5" stroke="${c.conducting ? '#34d399' : '#cbd5e1'}" stroke-width="2.2"/>
+          <text x="-44" y="-10" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">+</text>
+          <text x="44" y="-10" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">−</text>
+        </g>
+        <rect x="-46" y="19" width="92" height="19" rx="9.5" fill="#0f172a" opacity="0.9"/>
+        <text x="0" y="32" text-anchor="middle" font-size="10.5" font-weight="600" fill="${c.conducting ? '#34d399' : '#cbd5e1'}">ไดโอด: ${c.conducting ? 'นำกระแส' : 'กั้นกระแส'}</text>`;
+    } else if (c.type === 'capacitor') {
+      const pct = Math.min(1, Math.abs(c.capVoltage) / 12);
+      const barW = Math.round(pct * 46);
+      body = `
+        <rect class="comp-selection-ring" x="-64" y="-36" width="128" height="82" rx="14" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
+        <g filter="url(#dropShadow)">
+          <!-- Metallic Axial Leads -->
+          <line x1="-54" y1="0" x2="54" y2="0" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="-54" y1="0" x2="54" y2="0" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="-54" y1="-1" x2="54" y2="-1" stroke="#f8fafc" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+          <!-- Metallic End Caps -->
+          <rect x="-37" y="-18" width="6" height="36" rx="2" fill="url(#silverBandGrad)" stroke="#475569" stroke-width="1"/>
+          <rect x="31" y="-18" width="6" height="36" rx="2" fill="url(#silverBandGrad)" stroke="#475569" stroke-width="1"/>
+          <!-- Electrolytic Canister Sleeve -->
+          <rect x="-33" y="-22" width="66" height="44" rx="7" fill="url(#capSleeveGrad)" stroke="#0f172a" stroke-width="2"/>
+          <!-- Negative Polarity Stripe -->
+          <rect x="17" y="-21" width="12" height="42" rx="1.5" fill="url(#capStripeGrad)"/>
+          <text x="23" y="-7" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">−</text>
+          <text x="23" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">−</text>
+          <!-- Glossy Cylinder Highlight -->
+          <line x1="-29" y1="-16" x2="14" y2="-16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+          <text x="-23" y="-7" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">+</text>
+          <text x="-6" y="1" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${c.capacitanceUf}µF</text>
+          <!-- Sleek Charge Gauge -->
+          <rect x="-29" y="8" width="46" height="6.5" rx="3.2" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+          <rect x="-29" y="8" width="${barW}" height="6.5" rx="3.2" fill="#38bdf8"/>
+        </g>
+        <rect x="-48" y="27" width="96" height="19" rx="9.5" fill="#0f172a" opacity="0.92"/>
+        <text x="0" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="#67e8f9">ประจุ: ${c.capVoltage.toFixed(1)} V</text>`;
+    } else if (c.type === 'transistor') {
+      const isPNP = c.trType === 'PNP';
+      const accentCol = c.isOn ? '#34d399' : (isPNP ? '#f472b6' : '#38bdf8');
+      body = `
+        <rect class="comp-selection-ring" x="-64" y="-44" width="128" height="100" rx="16" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
+        <g filter="url(#dropShadow)">
+          <!-- Metallic Leads (solid 2-layer metallic so horizontal Base lead renders crisply) -->
+          <line x1="-52" y1="0" x2="-20" y2="0" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <line x1="-52" y1="0" x2="-20" y2="0" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="-52" y1="-1" x2="-20" y2="-1" stroke="#f8fafc" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+
+          <line x1="12" y1="-14" x2="46" y2="-26" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <line x1="12" y1="-14" x2="46" y2="-26" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+
+          <line x1="12" y1="14" x2="46" y2="26" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <line x1="12" y1="14" x2="46" y2="26" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+
+          <!-- Realistic TO-92 Semi-Cylindrical Package -->
+          <path d="M -22 -19 L 2 -26 A 26 26 0 0 1 2 26 L -22 19 Z" fill="url(#trBodyGrad)" stroke="${c.isOn ? '#34d399' : '#64748b'}" stroke-width="2.2"/>
+          <!-- Beveled Flat Face Highlight -->
+          <line x1="-19" y1="-16" x2="-19" y2="16" stroke="#ffffff" stroke-width="1.8" opacity="0.22"/>
+
+          <!-- Internal BJT Schematic Symbol with Crisp, Distinct Colored Triangle Arrow -->
+          <line x1="-11" y1="-12" x2="-11" y2="12" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-11" y1="-4.5" x2="10" y2="-14.5" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="-11" y1="4.5" x2="10" y2="14.5" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
+          ${isPNP
+            ? `<polygon points="-7.6,6.1 -1.9,13.9 2.0,5.6" fill="${accentCol}" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round"/>`
+            : `<polygon points="7.5,13.3 -2.2,13.8 1.8,5.5" fill="${accentCol}" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round"/>`}
+
+          <!-- Status LED Dot on Package -->
+          <circle cx="15" cy="0" r="3" fill="${c.isOn ? '#34d399' : '#475569'}"/>
+
+          <!-- Clear Pin Labels (non-overlapping) -->
+          <text x="-44" y="-14" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">B</text>
+          <text x="34" y="-33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">C</text>
+          <text x="61" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">E</text>
+        </g>
+        <rect x="-48" y="33" width="96" height="19" rx="9.5" fill="#0f172a" opacity="0.92"/>
+        <text x="0" y="46" text-anchor="middle" font-size="10.5" font-weight="600" fill="${accentCol}">${c.trType}: ${c.isOn ? 'ON' : 'OFF'}</text>`;
     } else if (c.type === 'ammeter' || c.type === 'voltmeter') {
       const miniDial = buildAnalogDialSVG(c.type, c.activeRange, c.needleFraction, false, c.status, c.id);
       const badgeColor = c.activeRange ? '#facc15' : '#94a3b8';
@@ -3294,7 +3715,8 @@ function renderComponents() {
       </g>`;
     }
 
-    const compMarkup = `<g class="comp-group ${isSel ? 'selected-comp' : ''}" data-comp-id="${c.id}" transform="translate(${c.x}, ${c.y})"
+    const rotStr = c.rotation ? ` rotate(${c.rotation})` : '';
+    const compMarkup = `<g class="comp-group ${isSel ? 'selected-comp' : ''}" data-comp-id="${c.id}" transform="translate(${c.x}, ${c.y})${rotStr}"
       onpointerdown="onCompPointerDown(event, '${c.id}')"
       ondblclick="onCompDoubleClick('${c.id}')">
       ${body}
@@ -3315,9 +3737,11 @@ function renderTerminalHits() {
   let hitsHtml = '';
   for (const c of state.components) {
     for (const t of getComponentTerminals(c)) {
-      const wx = c.x + t.x;
-      const wy = c.y + t.y;
-      hitsHtml += `<circle class="terminal-hit" cx="${wx}" cy="${wy}" r="16" fill="transparent"
+      const rp = rotateLocalPoint(t.x, t.y, c.rotation || 0);
+      const wx = c.x + rp.x;
+      const wy = c.y + rp.y;
+      const hitR = c.type === 'junction' ? 10 : 16;
+      hitsHtml += `<circle class="terminal-hit" cx="${wx}" cy="${wy}" r="${hitR}" fill="transparent"
         data-comp-id="${c.id}" data-term-id="${t.id}"
         onpointerdown="onTerminalPointerDown(event, '${c.id}', '${t.id}')" />`;
     }
@@ -3391,6 +3815,23 @@ function animateLoop() {
     dotLayer.innerHTML = dotsHtml;
   } else {
     dotLayer.innerHTML = '';
+  }
+
+  // Real-time Capacitor RC transient update (~20fps)
+  const hasCap = state.components.some(c => c.type === 'capacitor');
+  if (hasCap) {
+    const now = performance.now();
+    if (!state._lastCapStep || now - state._lastCapStep >= 50) {
+      const dt = state._lastCapStep ? Math.min(0.1, (now - state._lastCapStep) / 1000) : 0.05;
+      state._lastCapStep = now;
+      const prevSum = state.components.reduce((s, c) => s + (c.type === 'capacitor' ? Math.abs(c.capVoltage) : 0), 0);
+      solveCircuit(dt);
+      const nextSum = state.components.reduce((s, c) => s + (c.type === 'capacitor' ? Math.abs(c.capVoltage) : 0), 0);
+      if (Math.abs(nextSum - prevSum) > 0.005) {
+        renderComponents();
+        updateOhmLiveReadout();
+      }
+    }
   }
 
   requestAnimationFrame(animateLoop);
@@ -3515,16 +3956,51 @@ function drawSchSymbol(c, cx, cy, orientation = 'H', flipped = false, labelPos =
         <text x="${negSignX}" y="-10" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">−</text>
         <text x="0" y="${lblY}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="11.5" font-weight="600" fill="#92400e">${lbl}</text>`;
     }
+  } else if (c.type === 'diode' || c.type === 'led') {
+    const dir = flipped ? -1 : 1;
+    const col = c.type === 'led' ? (LED_COLORS[c.ledColor]?.fill || '#dc2626') : '#0f172a';
+    sym = `
+      <line x1="-30" y1="0" x2="30" y2="0" stroke="#0f172a" stroke-width="2.6"/>
+      <polygon points="${-11*dir},-12 ${11*dir},0 ${-11*dir},12" fill="${c.conducting ? col : '#ffffff'}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="${11*dir}" y1="-12" x2="${11*dir}" y2="12" stroke="#0f172a" stroke-width="2.8"/>
+      ${c.type === 'led' ? `
+        <line x1="-2" y1="-16" x2="6" y2="-24" stroke="${col}" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="-13" x2="14" y2="-21" stroke="${col}" stroke-width="2" stroke-linecap="round"/>
+      ` : ''}
+      <text x="0" y="${lblY}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#334155">${c.type === 'led' ? 'LED' : 'D'}</text>`;
+  } else if (c.type === 'capacitor') {
+    sym = `
+      <line x1="-30" y1="0" x2="-5" y2="0" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="5" y1="0" x2="30" y2="0" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="-5" y1="-16" x2="-5" y2="16" stroke="#0f172a" stroke-width="2.8"/>
+      <line x1="5" y1="-16" x2="5" y2="16" stroke="#0f172a" stroke-width="2.8"/>
+      <text x="${flipped ? 15 : -15}" y="-11" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">+</text>
+      <text x="0" y="${lblY}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#0369a1">${c.capacitanceUf} µF</text>`;
+  } else if (c.type === 'transistor') {
+    const isPNP = c.trType === 'PNP';
+    sym = `
+      <circle cx="0" cy="0" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="-30" y1="0" x2="-8" y2="0" stroke="#0f172a" stroke-width="2.6"/>
+      <line x1="-8" y1="-11" x2="-8" y2="11" stroke="#0f172a" stroke-width="3.2"/>
+      <line x1="-8" y1="-5" x2="12" y2="-16" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="12" y1="-16" x2="12" y2="-28" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="-8" y1="5" x2="12" y2="16" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="12" y1="16" x2="12" y2="28" stroke="#0f172a" stroke-width="2.4"/>
+      ${isPNP
+        ? `<polygon points="-4.4,7.0 0.5,14.6 4.7,7.1" fill="#0f172a"/>`
+        : `<polygon points="9.6,14.7 0.5,14.6 4.7,7.1" fill="#0f172a"/>`}
+      <text x="0" y="${lblY + 4}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="11.5" font-weight="600" fill="#334155">${c.trType || 'NPN'}</text>`;
   }
 
   return `<g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">${sym}</g>`;
 }
 
 function getCompPortPair(c) {
-  if (c.type === 'battery') return ['pos', 'neg'];
+  if (c.type === 'battery' || c.type === 'led' || c.type === 'diode' || c.type === 'capacitor') return ['pos', 'neg'];
   if (c.type === 'ammeter') return [c.activeRange || '500mA', 'neg'];
   if (c.type === 'voltmeter') return [c.activeRange || '15V', 'neg'];
   if (c.type === 'multimeter') return ['pos', 'neg'];
+  if (c.type === 'transistor') return ['c', 'e'];
   return ['a', 'b'];
 }
 
@@ -3709,23 +4185,42 @@ function buildSchematicSVGContent() {
       };
     }
 
+    let leftItem = null;
     let topItems = [];
     let topMidNets = [];
     let bottomItems = [];
 
+    const isSeriesAmmeterNode = (n) => {
+      if (!n || n.kind !== 'comp') return false;
+      if (n.comp.type === 'ammeter') return true;
+      if (n.comp.type === 'multimeter') {
+        const rg = MULTIMETER_RANGES.find(r => r.id === n.comp.mmRange);
+        return rg && rg.group === 'DCA';
+      }
+      return false;
+    };
+
     if (root) {
       if (root.kind === 'series') {
-        const items = root.items;
-        const mids = root.midNets;
-        // ถ้าตัวสุดท้ายก่อนเข้าขั้วลบเป็นสวิตช์ ให้วางไว้เส้นล่างตามมาตรฐานแผนภาพวงจร
-        if (items.length >= 2 && items[items.length - 1].kind === 'comp' && items[items.length - 1].comp.type === 'switch') {
-          topItems = items.slice(0, -1);
-          topMidNets = mids.slice(0, -1);
-          bottomItems = [items[items.length - 1]];
-        } else {
-          topItems = items;
-          topMidNets = mids;
+        let items = [...root.items];
+        let mids = [...root.midNets];
+
+        // 1) ถ้าตัวแรกฝั่งขั้ว + เป็นแอมมิเตอร์ ให้วางแนวตั้งบนเส้นซ้าย (เหมือนแบบเรียน) เพื่อให้วงจรด้านบนดูโปร่งและอ่านง่าย
+        if (items.length >= 2 && isSeriesAmmeterNode(items[0])) {
+          leftItem = items[0];
+          items = items.slice(1);
+          mids = mids.slice(1);
         }
+
+        // 2) ถ้าตัวสุดท้ายก่อนเข้าขั้ว − เป็นสวิตช์ ให้วางไว้เส้นล่างคู่กับแหล่งจ่ายไฟ
+        if (items.length >= 2 && items[items.length - 1].kind === 'comp' && items[items.length - 1].comp.type === 'switch') {
+          bottomItems = [items[items.length - 1]];
+          items = items.slice(0, -1);
+          mids = mids.slice(0, -1);
+        }
+
+        topItems = items;
+        topMidNets = mids;
       } else {
         topItems = [root];
         topMidNets = [];
@@ -3733,8 +4228,8 @@ function buildSchematicSVGContent() {
     }
 
     // 5. คำนวณขนาดกรอบสี่เหลี่ยมมาตรฐาน
-    const COMP_W = 126;
-    const RUNG_H = 88;
+    const COMP_W = 132;
+    const RUNG_H = 98;
     const measureNode = (n) => {
       if (n.kind === 'comp') return { w: COMP_W, h: 0 };
       if (n.kind === 'series') {
@@ -3767,24 +4262,19 @@ function buildSchematicSVGContent() {
     const botW = bottomItems.length * COMP_W;
 
     const LEFT_X = 110;
-    const TOP_Y = 160;
-    const INNER_W = Math.max(250, topW + 44, botW + 90);
+    const TOP_Y = 140;
+    const leftOffsetForAmmeter = (leftItem && topItems.length === 1 && topItems[0].kind === 'parallel') ? 68 : 0;
+    const INNER_W = Math.max(260, topW + leftOffsetForAmmeter + 24, (botW + COMP_W) + 50);
     const RIGHT_X = LEFT_X + INNER_W;
-    const BOT_Y = TOP_Y + Math.max(175, topExtraH + 115);
+    const BOT_Y = TOP_Y + Math.max(165, topExtraH + 115);
 
     // เก็บพิกัดจุดต่อของแต่ละ Net เพื่อใช้ลากสายโวลต์มิเตอร์ให้ตรงมุมฉาก
     const netAnchors = new Map();
-    netAnchors.set(netStart, { x: LEFT_X, y: TOP_Y });
-    netAnchors.set(netEnd, { x: bottomItems.length > 0 ? LEFT_X : RIGHT_X, y: bottomItems.length > 0 ? BOT_Y : TOP_Y });
+    netAnchors.set(netStart, { x: LEFT_X, y: BOT_Y });
+    netAnchors.set(netEnd, { x: RIGHT_X, y: TOP_Y });
 
-    // วาดแกนซ้าย (แหล่งจ่ายไฟ DC แนวตั้ง)
-    const midLeftY = (TOP_Y + BOT_Y) / 2;
-    drawLine(LEFT_X, TOP_Y, LEFT_X, midLeftY - 34);
-    compsHtml += drawSchSymbol(anchor, LEFT_X, midLeftY, 'V', false);
-    drawLine(LEFT_X, midLeftY + 34, LEFT_X, BOT_Y);
-
-    // ฟังก์ชันวาด Node แนวนอนแบบสี่เหลี่ยมมุมฉาก
-    const renderNodeH = (node, x1, x2, y, labelPos = 'bottom') => {
+    // ฟังก์ชันวาด Node แนวนอนแบบสี่เหลี่ยมมุมฉาก (รองรับ flushLeft / flushRight เพื่อไม่ให้มีเส้นตั้งซ้อนกัน)
+    const renderNodeH = (node, x1, x2, y, labelPos = 'bottom', flushLeft = false, flushRight = false) => {
       if (node.kind === 'comp') {
         const cx = (x1 + x2) / 2;
         const half = (node.comp.type === 'resistor' || node.comp.type === 'wire_resistor') ? 34 : 30;
@@ -3798,17 +4288,19 @@ function buildSchematicSVGContent() {
         node.items.forEach((it, idx) => {
           const segW = (ms[idx].w / sumW) * (x2 - x1);
           const nextX = idx === node.items.length - 1 ? x2 : curX + segW;
-          renderNodeH(it, curX, nextX, y, labelPos);
+          const isFirst = idx === 0;
+          const isLast = idx === node.items.length - 1;
+          renderNodeH(it, curX, nextX, y, labelPos, flushLeft && isFirst, flushRight && isLast);
           if (idx < node.midNets.length) {
             netAnchors.set(node.midNets[idx], { x: nextX, y });
           }
           curX = nextX;
         });
       } else if (node.kind === 'parallel') {
-        const busL = x1 + 22;
-        const busR = x2 - 22;
-        drawLine(x1, y, busL, y);
-        drawLine(busR, y, x2, y);
+        const busL = flushLeft ? x1 : (x1 + (leftOffsetForAmmeter || 26));
+        const busR = flushRight ? x2 : (x2 - 22);
+        if (!flushLeft) drawLine(x1, y, busL, y);
+        if (!flushRight) drawLine(busR, y, x2, y);
         netAnchors.set(node.u, { x: busL, y });
         netAnchors.set(node.v, { x: busR, y });
 
@@ -3818,40 +4310,73 @@ function buildSchematicSVGContent() {
           const bm = measureNode(b);
           if (idx > 0) curY += RUNG_H;
           branchYs.push(curY);
-          renderNodeH(b, busL, busR, curY, labelPos);
+          renderNodeH(b, busL, busR, curY, labelPos, false, false);
           curY += bm.h;
         });
         const lastY = branchYs[branchYs.length - 1];
         drawLine(busL, y, busL, lastY);
         drawLine(busR, y, busR, lastY);
-        drawDot(busL, y);
-        drawDot(busR, y);
+
+        // วาดจุดต่อสายไฟ (Junction Dot) ที่จุดแยกกิ่งขนานให้ชัดเจน
+        for (let bi = 0; bi < branchYs.length; bi++) {
+          const isTop = (bi === 0);
+          const isBot = (bi === branchYs.length - 1);
+          // ฝั่งซ้าย: ถ้า flushLeft จะมีสายลงไปด้านล่างด้วย จึงมีจุดทุกกิ่งที่ไม่ใช่มุมบนสุด (ยกเว้นถ้ามีโวลต์มิเตอร์จะเติมจุดบนให้เอง)
+          if ((!flushLeft && !isBot) || (flushLeft && !isTop)) {
+            drawDot(busL, branchYs[bi]);
+          }
+          // ฝั่งขวา: ถ้า flushRight จะมีสายลงไปด้านล่างด้วย
+          if ((!flushRight && !isBot) || (flushRight && !isTop)) {
+            drawDot(busR, branchYs[bi]);
+          }
+        }
       }
     };
 
-    // วาดแกนบน (Top Horizontal Rail)
+    // วาดแกนซ้าย (ถ้ามีแอมมิเตอร์ต่ออนุกรมฝั่งขั้ว + ให้วางแนวตั้งบนแกนซ้ายเลย!)
+    if (leftItem) {
+      const midLeftY = (TOP_Y + BOT_Y) / 2;
+      drawLine(LEFT_X, TOP_Y, LEFT_X, midLeftY - 34);
+      compsHtml += drawSchSymbol(leftItem.comp, LEFT_X, midLeftY, 'V', !leftItem.flipped);
+      drawLine(LEFT_X, midLeftY + 34, LEFT_X, BOT_Y);
+      netAnchors.set(leftItem.v, { x: LEFT_X, y: TOP_Y });
+    } else {
+      drawLine(LEFT_X, TOP_Y, LEFT_X, BOT_Y);
+      netAnchors.set(netStart, { x: LEFT_X, y: TOP_Y });
+    }
+
+    // วาดแกนขวา (เชื่อมต่อกรอบบนลงมายังแหล่งจ่ายไฟด้านล่าง)
+    drawLine(RIGHT_X, TOP_Y, RIGHT_X, BOT_Y);
+
+    // วาดแกนบน (Top Horizontal Rail — หลอดไฟ/ตัวต้านทาน/วงจรขนาน)
     if (topItems.length > 0) {
       const topNode = topItems.length === 1
         ? topItems[0]
         : { kind: 'series', items: topItems, midNets: topMidNets, u: topItems[0].u, v: topItems[topItems.length - 1].v };
-      renderNodeH(topNode, LEFT_X, RIGHT_X, TOP_Y, 'bottom');
+      // ถ้าไม่มีแอมมิเตอร์บนแกนซ้าย ให้กิ่งขนานชิดทั้งซ้ายและขวา; ถ้ามีแอมมิเตอร์บนแกนซ้าย ให้เว้นระยะซ้ายเล็กน้อยแต่ชิดขวาเรียบร้อยเหมือนภาพวาด!
+      const flushLeft = !leftItem;
+      const flushRight = true;
+      renderNodeH(topNode, LEFT_X, RIGHT_X, TOP_Y, 'bottom', flushLeft, flushRight);
       netAnchors.set(topNode.v, { x: RIGHT_X, y: TOP_Y });
     } else {
       drawLine(LEFT_X, TOP_Y, RIGHT_X, TOP_Y);
     }
 
-    // วาดแกนขวา (Right Vertical Rail)
-    drawLine(RIGHT_X, TOP_Y, RIGHT_X, BOT_Y);
-
-    // วาดแกนล่าง (Bottom Horizontal Rail)
+    // วาดแกนล่าง (Bottom Horizontal Rail — แหล่งจ่ายไฟ DC แนวนอน ขั้ว + ซ้าย, ขั้ว − ขวา ตามแบบเรียน)
     if (bottomItems.length > 0) {
       const bItem = bottomItems[0];
-      const cx = (LEFT_X + RIGHT_X) / 2;
-      drawLine(LEFT_X, BOT_Y, cx - 30, BOT_Y);
-      compsHtml += drawSchSymbol(bItem.comp, cx, BOT_Y, 'H', !bItem.flipped, 'bottom');
-      drawLine(cx + 30, BOT_Y, RIGHT_X, BOT_Y);
+      const batX = LEFT_X + INNER_W * 0.34;
+      const swX  = LEFT_X + INNER_W * 0.72;
+      drawLine(LEFT_X, BOT_Y, batX - 30, BOT_Y);
+      compsHtml += drawSchSymbol(anchor, batX, BOT_Y, 'H', true, 'bottom');
+      drawLine(batX + 30, BOT_Y, swX - 30, BOT_Y);
+      compsHtml += drawSchSymbol(bItem.comp, swX, BOT_Y, 'H', !bItem.flipped, 'bottom');
+      drawLine(swX + 30, BOT_Y, RIGHT_X, BOT_Y);
     } else {
-      drawLine(LEFT_X, BOT_Y, RIGHT_X, BOT_Y);
+      const midBotX = (LEFT_X + RIGHT_X) / 2;
+      drawLine(LEFT_X, BOT_Y, midBotX - 30, BOT_Y);
+      compsHtml += drawSchSymbol(anchor, midBotX, BOT_Y, 'H', true, 'bottom');
+      drawLine(midBotX + 30, BOT_Y, RIGHT_X, BOT_Y);
     }
 
     // 6. วาดโวลต์มิเตอร์ / มัลติมิเตอร์ที่วัดคร่อม เป็นกรอบสี่เหลี่ยมมุมฉากด้านบน (หรือด้านข้าง)
@@ -4412,6 +4937,8 @@ function updateInspector() {
 
   bar.classList.add('show');
   zoomBtn.style.display = (c.type === 'ammeter' || c.type === 'voltmeter' || c.type === 'multimeter') ? 'inline-flex' : 'none';
+  const rotBtn = document.getElementById('inspRotateBtn');
+  if (rotBtn) rotBtn.style.display = (c.type !== 'junction' && c.type !== 'clamp_ammeter') ? 'inline-flex' : 'none';
 
   if (c.type === 'battery') {
     title.textContent = 'แหล่งจ่ายไฟ DC (เลื่อนหรือพิมพ์ค่าโวลต์)';
@@ -4529,9 +5056,41 @@ function updateInspector() {
       </div>
       <button class="qv-btn" style="border-color:#22d3ee; color:#67e8f9;" onclick="resetClampProbe('${c.id}')">เก็บหัววัดกลับเข้าเครื่อง</button>
       <span style="color:#94a3b8; font-size:11.5px;">ลากเฉพาะหัววัดไปจิ้มสายไฟหรืออุปกรณ์ได้เลย</span>`;
+  } else if (c.type === 'led') {
+    title.textContent = 'หลอด LED (เลือกสีหลอดไฟ)';
+    body.innerHTML = `
+      <div class="quick-v-btns">
+        ${Object.entries(LED_COLORS).map(([key, lc]) =>
+          `<button class="qv-btn ${c.ledColor === key ? 'active' : ''}" onclick="setLedColor('${c.id}','${key}')">${lc.name} (${lc.vf}V)</button>`
+        ).join('')}
+      </div>
+      <span style="color:#94a3b8; font-size:11.5px;">สถานะ: ${c.conducting ? 'สว่าง (' + (c.current * 1000).toFixed(1) + ' mA)' : 'ดับ (ต่อให้ถูกขั้ว +/−)'}</span>`;
+  } else if (c.type === 'diode') {
+    title.textContent = 'ไดโอด (Diode • Vf = 0.7V)';
+    body.innerHTML = `<span style="color:#cbd5e1;">สถานะ: <b style="color:${c.conducting ? '#34d399' : '#94a3b8'};">${c.conducting ? 'ไบแอสตรง (นำกระแส ' + (c.current * 1000).toFixed(1) + ' mA)' : 'ไบแอสกลับ / ยังไม่ถึง 0.7V'}</b></span>`;
+  } else if (c.type === 'capacitor') {
+    title.textContent = 'ตัวเก็บประจุ (ปรับค่าความจุ µF)';
+    body.innerHTML = `
+      <input type="range" id="inspRangeInput" min="100" max="4700" step="100" value="${Math.min(4700, c.capacitanceUf)}"
+        oninput="setCompParam('${c.id}', 'capacitanceUf', this.value, 'slider')" />
+      <label class="insp-num-wrap">
+        <input type="number" id="inspNumInput" class="insp-num-input" min="10" max="50000" step="any" value="${c.capacitanceUf}"
+          oninput="setCompParam('${c.id}', 'capacitanceUf', this.value, 'number')"
+          onchange="setCompParam('${c.id}', 'capacitanceUf', this.value, 'commit')" />
+        <span class="insp-num-unit">µF</span>
+      </label>
+      <button class="qv-btn" style="border-color:#fbbf24; color:#fde68a;" onclick="dischargeCapacitor('${c.id}')">คายประจุ (0V)</button>`;
+  } else if (c.type === 'transistor') {
+    title.textContent = `ทรานซิสเตอร์ชนิด ${c.trType} (B-C-E)`;
+    body.innerHTML = `
+      <div class="quick-v-btns">
+        <button class="qv-btn ${c.trType === 'NPN' ? 'active' : ''}" onclick="setTransistorType('${c.id}','NPN')">NPN</button>
+        <button class="qv-btn ${c.trType === 'PNP' ? 'active' : ''}" onclick="setTransistorType('${c.id}','PNP')">PNP</button>
+      </div>
+      <span style="color:#cbd5e1; font-size:12px;">สถานะ: <b style="color:${c.isOn ? '#34d399' : '#94a3b8'};">${c.isOn ? 'ON' : 'OFF'}</b> • I<sub>B</sub>=${(c.baseCurrent*1000).toFixed(1)}mA • I<sub>C</sub>=${(c.collectorCurrent*1000).toFixed(1)}mA</span>`;
   } else {
     title.textContent = 'จุดแยกสายไฟ (Junction)';
-    body.innerHTML = `<span style="color:#94a3b8;">ใช้รวมสายไฟหลายเส้นเข้าด้วยกัน</span>`;
+    body.innerHTML = `<span style="color:#94a3b8;">ลากที่ขอบวงกลมสีเข้มเพื่อย้ายตำแหน่ง • แตะจุดสีส้มตรงกลางเพื่อต่อสายไฟ</span>`;
   }
 }
 
@@ -4547,6 +5106,7 @@ function setCompParam(compId, key, rawVal, source = 'slider') {
     return;
   }
   if (key === 'voltageSetting') val = Math.max(0, Math.min(300, val));
+  else if (key === 'capacitanceUf') val = Math.max(10, Math.min(50000, val));
   else if (c.type === 'bulb') val = Math.max(0.5, Math.min(10000, val));
   else val = Math.max(0.1, Math.min(100000, val));
 
@@ -4623,6 +5183,48 @@ function setWireProp(compId, key, rawVal, source = 'slider') {
   solveCircuit();
   renderAll();
   if (state.rightTab === 'mission') renderMissionPanel();
+}
+
+function rotateSelectedComponent() {
+  if (!state.selectedCompId) return;
+  const c = state.components.find(comp => comp.id === state.selectedCompId);
+  if (!c || c.type === 'junction' || c.type === 'clamp_ammeter') return;
+  c.rotation = ((c.rotation || 0) + 90) % 360;
+  playClick(700, 0.04);
+  renderWires();
+  renderComponents();
+}
+
+function setTransistorType(compId, trType) {
+  const c = state.components.find(comp => comp.id === compId);
+  if (!c) return;
+  c.trType = trType;
+  playClick(780, 0.045);
+  solveCircuit();
+  renderAll();
+  updateInspector();
+  showToast(`เปลี่ยนทรานซิสเตอร์เป็นชนิด ${trType} แล้ว`);
+}
+
+function setLedColor(compId, colorKey) {
+  const c = state.components.find(comp => comp.id === compId);
+  if (!c) return;
+  c.ledColor = colorKey;
+  c.forwardVoltage = (LED_COLORS[colorKey] || LED_COLORS.red).vf;
+  playClick(760, 0.04);
+  solveCircuit();
+  renderAll();
+  updateInspector();
+}
+
+function dischargeCapacitor(compId) {
+  const c = state.components.find(comp => comp.id === compId);
+  if (!c) return;
+  c.capVoltage = 0;
+  playClick(380, 0.05);
+  solveCircuit();
+  renderAll();
+  showToast('คายประจุตัวเก็บประจุเป็น 0V แล้ว');
 }
 
 function setClampUnit(compId, unitMode) {
@@ -5523,6 +6125,8 @@ function submitMissionAnswer() {
 window.addEventListener('keydown', (e) => {
   if ((e.key === 'Delete' || e.key === 'Backspace') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
     deleteSelectedComponent();
+  } else if ((e.key === 'r' || e.key === 'R') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    rotateSelectedComponent();
   } else if (e.key === 'Escape') {
     state.wiringFrom = null;
     cancelQuickProbe();
