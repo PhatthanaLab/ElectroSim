@@ -3594,23 +3594,82 @@ function zoomSchematicModal(factor) {
   renderSchematicModal();
 }
 
-// Pan inside Schematic Zoom Modal
+// Pan & Pinch-to-Zoom inside Schematic Zoom Modal (Mobile / iPad / Desktop)
 const schCanvas = document.getElementById('schematicModalCanvas');
+let schPinch = null;
+let schPinchCooldownUntil = 0;
+
 schCanvas.addEventListener('pointerdown', (e) => {
+  if (schPinch || Date.now() < schPinchCooldownUntil) return;
   state.panningSch = true;
   state.schPanStartClient = { x: e.clientX, y: e.clientY };
   state.schPanStartView = { x: state.schView.x, y: state.schView.y };
 });
 window.addEventListener('pointermove', (e) => {
-  if (!state.panningSch) return;
+  if (!state.panningSch || schPinch) return;
   const rect = schCanvas.getBoundingClientRect();
-  const scaleX = state.schView.w / rect.width;
-  const scaleY = state.schView.h / rect.height;
-  state.schView.x = state.schPanStartView.x - (e.clientX - state.schPanStartClient.x) * scaleX;
-  state.schView.y = state.schPanStartView.y - (e.clientY - state.schPanStartClient.y) * scaleY;
+  const s = Math.min(rect.width / state.schView.w, rect.height / state.schView.h) || 1;
+  state.schView.x = state.schPanStartView.x - (e.clientX - state.schPanStartClient.x) / s;
+  state.schView.y = state.schPanStartView.y - (e.clientY - state.schPanStartClient.y) / s;
   renderSchematicModal();
 });
 window.addEventListener('pointerup', () => { state.panningSch = false; });
+
+schCanvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  zoomSchematicModal(e.deltaY > 0 ? 1.12 : 0.89);
+}, { passive: false });
+
+schCanvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    e.preventDefault();
+    state.panningSch = false;
+    const t1 = e.touches[0], t2 = e.touches[1];
+    const rect = schCanvas.getBoundingClientRect();
+    const startDist = Math.max(10, Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY));
+    const midX = (t1.clientX + t2.clientX) / 2;
+    const midY = (t1.clientY + t2.clientY) / 2;
+    const s0 = Math.min(rect.width / state.schView.w, rect.height / state.schView.h) || 1;
+    const relX0 = midX - (rect.left + rect.width / 2);
+    const relY0 = midY - (rect.top + rect.height / 2);
+    const svgX0 = (state.schView.x + state.schView.w / 2) + relX0 / s0;
+    const svgY0 = (state.schView.y + state.schView.h / 2) + relY0 / s0;
+    schPinch = { startDist, startView: { ...state.schView }, svgX0, svgY0 };
+  }
+}, { passive: false });
+
+schCanvas.addEventListener('touchmove', (e) => {
+  if (e.touches.length === 2 && schPinch) {
+    e.preventDefault();
+    const t1 = e.touches[0], t2 = e.touches[1];
+    const rect = schCanvas.getBoundingClientRect();
+    const dist = Math.max(10, Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY));
+    const midX = (t1.clientX + t2.clientX) / 2;
+    const midY = (t1.clientY + t2.clientY) / 2;
+    const rawFactor = schPinch.startDist / dist;
+    const nw = Math.max(120, Math.min(2600, schPinch.startView.w * rawFactor));
+    const actualFactor = nw / schPinch.startView.w;
+    const nh = schPinch.startView.h * actualFactor;
+    const s1 = Math.min(rect.width / nw, rect.height / nh) || 1;
+    const relX1 = midX - (rect.left + rect.width / 2);
+    const relY1 = midY - (rect.top + rect.height / 2);
+    state.schView.w = nw;
+    state.schView.h = nh;
+    state.schView.x = (schPinch.svgX0 - relX1 / s1) - nw / 2;
+    state.schView.y = (schPinch.svgY0 - relY1 / s1) - nh / 2;
+    renderSchematicModal();
+  }
+}, { passive: false });
+
+schCanvas.addEventListener('touchend', (e) => {
+  if (schPinch && e.touches.length < 2) {
+    schPinch = null;
+    schPinchCooldownUntil = Date.now() + 180;
+  }
+});
+schCanvas.addEventListener('touchcancel', () => { schPinch = null; });
+schCanvas.addEventListener('gesturestart', (e) => e.preventDefault());
+schCanvas.addEventListener('gesturechange', (e) => e.preventDefault());
 
 // =========================================================================
 // WORKBENCH POINTER, PAN, ZOOM & QUICK PROBE INTERACTIONS
@@ -3624,8 +3683,9 @@ function applyWorkbenchViewBox() {
 function zoomWorkbench(factor) {
   const cx = state.wbView.x + state.wbView.w / 2;
   const cy = state.wbView.y + state.wbView.h / 2;
-  const nw = Math.max(450, Math.min(2200, state.wbView.w * factor));
-  const nh = nw * (700 / 1100);
+  const ratio = state.wbView.h / state.wbView.w;
+  const nw = Math.max(320, Math.min(2600, state.wbView.w * factor));
+  const nh = nw * ratio;
   state.wbView.w = nw;
   state.wbView.h = nh;
   state.wbView.x = cx - nw / 2;
@@ -3702,6 +3762,7 @@ function cancelQuickProbe() {
 }
 
 function onTerminalPointerDown(evt, compId, termId) {
+  if (wbPinch || Date.now() < wbPinchCooldownUntil) return;
   evt.stopPropagation();
 
   // Handle Quick Probe mode!
@@ -3742,6 +3803,7 @@ function onTerminalPointerDown(evt, compId, termId) {
 }
 
 function onProbePointerDown(evt, compId) {
+  if (wbPinch || Date.now() < wbPinchCooldownUntil) return;
   evt.stopPropagation();
   if (state.wiringFrom) {
     state.wiringFrom = null;
@@ -3758,6 +3820,7 @@ function onProbePointerDown(evt, compId) {
 }
 
 function onCompPointerDown(evt, compId) {
+  if (wbPinch || Date.now() < wbPinchCooldownUntil) return;
   if (evt.target.classList.contains('terminal-hit')) return;
   if (evt.target.closest('.meter-zoom-btn')) return;
   evt.stopPropagation();
@@ -3787,7 +3850,69 @@ function onCompDoubleClick(compId) {
   else if (comp.type === 'multimeter') openMultimeterModal(compId);
 }
 
+// Multi-touch Pinch-to-Zoom & 2-Finger Pan on Workbench (iPad / iPhone / Android)
+let wbPinch = null;
+let wbPinchCooldownUntil = 0;
+
+svgEl.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    e.preventDefault();
+    // Cancel any single-finger drag or pan when second finger touches down
+    state.draggingComp = null;
+    state.draggingProbe = null;
+    state.pointerDownSwitchId = null;
+    state.panningWb = false;
+    svgEl.classList.remove('panning');
+
+    const t1 = e.touches[0], t2 = e.touches[1];
+    const rect = svgEl.getBoundingClientRect();
+    const startDist = Math.max(10, Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY));
+    const midX = (t1.clientX + t2.clientX) / 2;
+    const midY = (t1.clientY + t2.clientY) / 2;
+    const s0 = Math.min(rect.width / state.wbView.w, rect.height / state.wbView.h) || 1;
+    const relX0 = midX - (rect.left + rect.width / 2);
+    const relY0 = midY - (rect.top + rect.height / 2);
+    const svgX0 = (state.wbView.x + state.wbView.w / 2) + relX0 / s0;
+    const svgY0 = (state.wbView.y + state.wbView.h / 2) + relY0 / s0;
+    wbPinch = { startDist, startView: { ...state.wbView }, svgX0, svgY0 };
+  }
+}, { passive: false });
+
+svgEl.addEventListener('touchmove', (e) => {
+  if (e.touches.length === 2 && wbPinch) {
+    e.preventDefault();
+    const t1 = e.touches[0], t2 = e.touches[1];
+    const rect = svgEl.getBoundingClientRect();
+    const dist = Math.max(10, Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY));
+    const midX = (t1.clientX + t2.clientX) / 2;
+    const midY = (t1.clientY + t2.clientY) / 2;
+    const rawFactor = wbPinch.startDist / dist;
+    const nw = Math.max(320, Math.min(2600, wbPinch.startView.w * rawFactor));
+    const actualFactor = nw / wbPinch.startView.w;
+    const nh = wbPinch.startView.h * actualFactor;
+    const s1 = Math.min(rect.width / nw, rect.height / nh) || 1;
+    const relX1 = midX - (rect.left + rect.width / 2);
+    const relY1 = midY - (rect.top + rect.height / 2);
+    state.wbView.w = nw;
+    state.wbView.h = nh;
+    state.wbView.x = (wbPinch.svgX0 - relX1 / s1) - nw / 2;
+    state.wbView.y = (wbPinch.svgY0 - relY1 / s1) - nh / 2;
+    applyWorkbenchViewBox();
+  }
+}, { passive: false });
+
+svgEl.addEventListener('touchend', (e) => {
+  if (wbPinch && e.touches.length < 2) {
+    wbPinch = null;
+    wbPinchCooldownUntil = Date.now() + 180;
+  }
+});
+svgEl.addEventListener('touchcancel', () => { wbPinch = null; });
+svgEl.addEventListener('gesturestart', (e) => e.preventDefault());
+svgEl.addEventListener('gesturechange', (e) => e.preventDefault());
+
 svgEl.addEventListener('pointerdown', (evt) => {
+  if (wbPinch || Date.now() < wbPinchCooldownUntil) return;
   if (evt.target === svgEl) {
     if (state.wiringFrom) {
       state.wiringFrom = null;
@@ -3807,12 +3932,12 @@ svgEl.addEventListener('pointerdown', (evt) => {
 });
 
 svgEl.addEventListener('pointermove', (evt) => {
+  if (wbPinch || Date.now() < wbPinchCooldownUntil) return;
   if (state.panningWb) {
     const rect = svgEl.getBoundingClientRect();
-    const scaleX = state.wbView.w / rect.width;
-    const scaleY = state.wbView.h / rect.height;
-    state.wbView.x = state.panStartView.x - (evt.clientX - state.panStartClient.x) * scaleX;
-    state.wbView.y = state.panStartView.y - (evt.clientY - state.panStartClient.y) * scaleY;
+    const s = Math.min(rect.width / state.wbView.w, rect.height / state.wbView.h) || 1;
+    state.wbView.x = state.panStartView.x - (evt.clientX - state.panStartClient.x) / s;
+    state.wbView.y = state.panStartView.y - (evt.clientY - state.panStartClient.y) / s;
     applyWorkbenchViewBox();
     return;
   }
