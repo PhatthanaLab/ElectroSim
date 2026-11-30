@@ -30,6 +30,10 @@
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
+  input, textarea, select {
+    user-select: text;
+    -webkit-user-select: text;
+  }
 
   html, body {
     margin: 0;
@@ -551,6 +555,37 @@
     text-align: center;
     font-size: 12.5px;
   }
+  .insp-num-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(34, 211, 238, 0.5);
+    border-radius: 8px;
+    padding: 2px 7px;
+    transition: border-color 0.15s;
+  }
+  .insp-num-wrap:focus-within {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+  }
+  .insp-num-input {
+    width: 62px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+    padding: 1px 2px;
+  }
+  .insp-num-unit {
+    color: #67e8f9;
+    font-size: 12px;
+    font-weight: 600;
+  }
   .quick-v-btns {
     display: flex;
     gap: 4px;
@@ -600,7 +635,7 @@
 
   .right-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 5px;
     background: rgba(15, 23, 42, 0.85);
     border: 1px solid var(--border-glass);
@@ -784,6 +819,200 @@
   .mission-feedback.show { display: block; }
   .mission-feedback.success { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.5); color: #a7f3d0; }
   .mission-feedback.error { background: rgba(244, 63, 94, 0.18); border: 1px solid rgba(251, 113, 133, 0.5); color: #fecdd3; }
+
+
+  /* ===== OHM'S LAW & GRAPH PANEL ===== */
+  .ohm-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .ohm-eq-box {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 11px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ohm-dynamic-eq {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    min-height: 36px;
+    font-family: 'Mitr', sans-serif;
+    font-weight: 600;
+  }
+  .ohm-var {
+    transition: font-size 0.22s ease;
+    line-height: 1;
+  }
+  .ohm-var.v { color: #38bdf8; }
+  .ohm-var.i { color: #fb7185; }
+  .ohm-var.r { color: #fbbf24; }
+  .ohm-tri-btns {
+    display: flex;
+    gap: 4px;
+  }
+  .ohm-tri-btn {
+    border: 1px solid rgba(148,163,184,0.35);
+    background: rgba(30,41,59,0.9);
+    color: #e2e8f0;
+    font-family: 'Kanit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .ohm-tri-btn.active {
+    background: #0284c7;
+    color: #fff;
+    border-color: #38bdf8;
+  }
+  .ohm-formula-bar {
+    font-size: 11.5px;
+    color: #bae6fd;
+    background: rgba(2, 132, 199, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 8px;
+    padding: 5px 8px;
+    text-align: center;
+  }
+  .ohm-seg-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid var(--border-glass);
+    border-radius: 9px;
+    padding: 3px;
+  }
+  .ohm-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Kanit', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ohm-seg-btn.active {
+    background: #0284c7;
+    color: #fff;
+  }
+  .ohm-graph-frame {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    overflow: hidden;
+    height: 215px;
+    cursor: pointer;
+    position: relative;
+  }
+  .ohm-graph-frame:hover { border-color: var(--accent-cyan); }
+  #ohmGraphSvg { width: 100%; height: 100%; display: block; }
+  .ohm-live-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    text-align: center;
+  }
+  .ohm-live-cell {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 4px 4px;
+  }
+  .ohm-live-lbl { font-size: 10px; color: #94a3b8; }
+  .ohm-live-val { font-size: 13px; font-weight: 600; font-family: ui-monospace, monospace; }
+  .ohm-manual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .ohm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ohm-field label { font-size: 10.5px; color: #cbd5e1; }
+  .ohm-input {
+    width: 100%;
+    background: #0f172a;
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    padding: 5px 8px;
+    outline: none;
+  }
+  .ohm-input:focus { border-color: var(--accent-cyan); }
+  .ohm-table-wrap {
+    max-height: 145px;
+    overflow-y: auto;
+    border: 1px solid var(--border-glass);
+    border-radius: 9px;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  .ohm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    text-align: center;
+  }
+  .ohm-table th {
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    color: #94a3b8;
+    font-weight: 500;
+    padding: 5px 4px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+  .ohm-table td {
+    padding: 4px 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    color: #e2e8f0;
+  }
+  .ohm-del-btn {
+    border: none;
+    background: transparent;
+    color: #fb7185;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 4px;
+  }
+  .ohm-slope-pill {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    border-radius: 9px;
+    padding: 6px 9px;
+    font-size: 11.5px;
+    color: #a7f3d0;
+    line-height: 1.4;
+  }
+  .ohm-modal-graph-wrap {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    overflow: hidden;
+    height: min(56dvh, 460px);
+  }
+  #ohmGraphModalSvg { width: 100%; height: 100%; display: block; }
 
   /* ===== MODALS (RESPONSIVE, NEVER CLIPPING) ===== */
   .modal-backdrop {
@@ -1114,6 +1343,7 @@
   <div class="mode-switch">
     <button class="mode-btn active" id="btnModeSandbox" onclick="setMode('sandbox')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg> อิสระ</button>
     <button class="mode-btn" id="btnModeMission" onclick="setMode('mission')"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> ภารกิจ</button>
+    <button class="mode-btn" id="btnModeOhm" onclick="setMode('ohm')"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="3" y1="20" x2="21" y2="20"/><line x1="3" y1="20" x2="3" y2="4"/><polyline points="6 16 11 11 15 13 20 6"/></svg> กฎของโอห์ม</button>
   </div>
 
   <div class="top-actions">
@@ -1418,8 +1648,9 @@
     </div>
 
     <div class="right-tabs" id="rightTabs">
-      <button class="rtab-btn active" id="rtabSchematic" onclick="setRightTab('schematic')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12h3l1.5-3 2 6 1.5-3H17"/></svg> แผนภาพวงจร</button>
-      <button class="rtab-btn" id="rtabMission" onclick="setRightTab('mission')"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> ภารกิจ (7)</button>
+      <button class="rtab-btn active" id="rtabSchematic" onclick="setRightTab('schematic')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12h3l1.5-3 2 6 1.5-3H17"/></svg> แผนภาพ</button>
+      <button class="rtab-btn" id="rtabMission" onclick="setRightTab('mission')"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> ภารกิจ</button>
+      <button class="rtab-btn" id="rtabOhm" onclick="setRightTab('ohm')"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="3" y1="20" x2="21" y2="20"/><line x1="3" y1="20" x2="3" y2="4"/><polyline points="6 16 11 11 15 13 20 6"/></svg> กฎโอห์ม</button>
     </div>
 
     <!-- SCHEMATIC TAB -->
@@ -1456,6 +1687,133 @@
       <div class="section-label"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> เลือกภารกิจ / ใบงาน ม.3</div>
       <div class="mission-tabs" id="missionTabs"></div>
       <div class="mission-card" id="missionCard"></div>
+    </div>
+  
+    <!-- OHM'S LAW & GRAPH TAB -->
+    <div id="panelOhm" style="display:none; flex-direction:column; gap:9px;">
+      <div class="ohm-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="font-size:13px; font-weight:600; color:#f8fafc;">กฎของโอห์ม (V = I × R)</span>
+          <div class="ohm-tri-btns">
+            <button class="ohm-tri-btn active" id="ohmTriV" onclick="setOhmFormulaFocus('V')">หา V</button>
+            <button class="ohm-tri-btn" id="ohmTriI" onclick="setOhmFormulaFocus('I')">หา I</button>
+            <button class="ohm-tri-btn" id="ohmTriR" onclick="setOhmFormulaFocus('R')">หา R</button>
+          </div>
+        </div>
+
+        <div class="ohm-eq-box">
+          <div class="ohm-dynamic-eq" id="ohmDynamicEq">
+            <span class="ohm-var v" id="ohmVarV" style="font-size:22px;">V</span>
+            <span style="color:#94a3b8; font-size:16px;">=</span>
+            <span class="ohm-var i" id="ohmVarI" style="font-size:20px;">I</span>
+            <span style="color:#94a3b8; font-size:15px;">×</span>
+            <span class="ohm-var r" id="ohmVarR" style="font-size:22px;">R</span>
+          </div>
+        </div>
+
+        <div class="ohm-formula-bar" id="ohmFormulaBar">
+          <b>V = I × R</b> • ความต่างศักย์แปรผันตรงกับกระแสไฟฟ้าเมื่อ R คงที่
+        </div>
+
+        <!-- Graph Axis Mode -->
+        <div class="ohm-seg-row">
+          <button class="ohm-seg-btn active" id="ohmGraphVI" onclick="setOhmGraphType('VI')">กราฟ I–V (แกน Y=I, X=V)</button>
+          <button class="ohm-seg-btn" id="ohmGraphIR" onclick="setOhmGraphType('IR')">กราฟ R–I (แกน Y=R, X=I)</button>
+        </div>
+
+        <!-- Live Graph Preview -->
+        <div class="ohm-graph-frame" onclick="openOhmGraphModal()" title="แตะเพื่อขยายดูกราฟและดาวน์โหลด PNG">
+          <svg id="ohmGraphSvg" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="ohm-slope-pill" id="ohmSlopeInfo">
+          ยังไม่มีข้อมูลในตาราง • บันทึกอย่างน้อย 2 จุดเพื่อแสดงเส้นแนวโน้มและคำนวณความชัน
+        </div>
+
+        <div style="display:flex; gap:6px;">
+          <button class="btn-pill" style="flex:1; padding:5px 8px; background:#0284c7; border-color:#38bdf8; color:#fff; font-size:11.5px;" onclick="openOhmGraphModal()">
+            <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> ขยายกราฟ
+          </button>
+          <button class="btn-pill" style="flex:1; padding:5px 8px; background:#059669; border-color:#34d399; color:#fff; font-size:11.5px;" onclick="downloadOhmGraphPNG()">
+            <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> โหลด PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- Data Recording Card (Mode C: Auto + Manual) -->
+      <div class="ohm-card">
+        <div class="ohm-seg-row">
+          <button class="ohm-seg-btn active" id="ohmRecAuto" onclick="setOhmRecordMode('auto')">ดึงค่าอัตโนมัติ</button>
+          <button class="ohm-seg-btn" id="ohmRecManual" onclick="setOhmRecordMode('manual')">กรอกค่าเอง (ฝึกอ่าน)</button>
+        </div>
+
+        <!-- Auto Record Section -->
+        <div id="ohmAutoSection" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="ohm-live-strip">
+            <div class="ohm-live-cell">
+              <div class="ohm-live-lbl">V (โวลต์)</div>
+              <div class="ohm-live-val" id="ohmLiveV" style="color:#38bdf8;">0.00</div>
+            </div>
+            <div class="ohm-live-cell">
+              <div class="ohm-live-lbl">I (แอมแปร์)</div>
+              <div class="ohm-live-val" id="ohmLiveI" style="color:#fb7185;">0.000</div>
+            </div>
+            <div class="ohm-live-cell">
+              <div class="ohm-live-lbl">R (โอห์ม)</div>
+              <div class="ohm-live-val" id="ohmLiveR" style="color:#fbbf24;">-</div>
+            </div>
+          </div>
+          <button class="btn-submit" style="padding:7px; font-size:12.5px;" onclick="recordOhmPointAuto()">+ บันทึกจุดจากวงจรปัจจุบัน</button>
+        </div>
+
+        <!-- Manual Record Section -->
+        <div id="ohmManualSection" style="display:none; flex-direction:column; gap:7px;">
+          <div class="ohm-manual-grid">
+            <div class="ohm-field">
+              <label>ความต่างศักย์ V (V)</label>
+              <input type="number" step="any" id="ohmInV" class="ohm-input" placeholder="เช่น 6.0">
+            </div>
+            <div class="ohm-field">
+              <label>กระแสไฟฟ้า I</label>
+              <div style="display:flex; gap:4px;">
+                <input type="number" step="any" id="ohmInI" class="ohm-input" placeholder="เช่น 0.30">
+                <select id="ohmInIUnit" class="answer-select" style="padding:4px 5px; font-size:11.5px;">
+                  <option value="A">A</option>
+                  <option value="mA">mA</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="ohm-field">
+            <label>ความต้านทาน R (Ω) — เว้นว่างได้ ระบบคำนวณ V/I ให้</label>
+            <input type="number" step="any" id="ohmInR" class="ohm-input" placeholder="เช่น 20">
+          </div>
+          <button class="btn-submit" style="padding:7px; font-size:12.5px;" onclick="recordOhmPointManual()">+ เพิ่มจุดลงตารางและกราฟ</button>
+        </div>
+
+        <!-- Data Table -->
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11.5px; color:#cbd5e1; font-weight:500;">ตารางบันทึกผล (<span id="ohmPointCount">0</span> จุด)</span>
+          <button class="qv-btn" style="color:#fda4af; border-color:rgba(251,113,133,0.4);" onclick="clearOhmData()">ล้างตาราง</button>
+        </div>
+
+        <div class="ohm-table-wrap">
+          <table class="ohm-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>V (V)</th>
+                <th>I (A)</th>
+                <th>R (Ω)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ohmTableBody">
+              <tr><td colspan="5" style="color:#64748b; padding:10px;">ยังไม่มีข้อมูลที่บันทึก</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </aside>
 </div>
@@ -1566,6 +1924,36 @@
   </div>
 </div>
 
+
+<!-- OHM'S LAW GRAPH MODAL -->
+<div class="modal-backdrop" id="ohmGraphModalBackdrop" onclick="closeModalOnBackdrop(event, 'ohmGraphModalBackdrop')">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <div class="modal-title"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="3" y1="20" x2="21" y2="20"/><line x1="3" y1="20" x2="3" y2="4"/><polyline points="6 16 11 11 15 13 20 6"/></svg> กราฟความสัมพันธ์ตามกฎของโอห์ม (V = I × R)</div>
+      <button class="modal-close" onclick="closeOhmGraphModal()">&times;</button>
+    </div>
+
+    <div class="schematic-toolbar">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button class="btn-pill" id="ohmModalBtnVI" onclick="setOhmGraphType('VI')">กราฟ I–V (แกน Y=I, X=V)</button>
+        <button class="btn-pill" id="ohmModalBtnIR" onclick="setOhmGraphType('IR')">กราฟ R–I (แกน Y=R, X=I)</button>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <input type="text" id="ohmStudentName" class="ohm-input" style="width:190px; font-size:12px; padding:5px 9px;" placeholder="ชื่อ-สกุล / ชั้น (ติดบนรูป PNG)">
+        <button class="btn-pill" style="background:#059669; border-color:#34d399; color:#fff;" onclick="downloadOhmGraphPNG()">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ดาวน์โหลดรูปกราฟ (PNG)
+        </button>
+      </div>
+    </div>
+
+    <div class="ohm-modal-graph-wrap">
+      <svg id="ohmGraphModalSvg" viewBox="0 0 760 440" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="ohm-slope-pill" id="ohmModalSlopeInfo" style="font-size:12.5px;"></div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -1650,7 +2038,12 @@ const state = {
   schPanStartClient: { x: 0, y: 0 },
   schPanStartView: { x: 0, y: 0 },
   simAlerts: [],
-  flowPhase: 0
+  flowPhase: 0,
+  ohmGraphType: 'VI',      // 'VI' (Y=V, X=I) or 'IR' (Y=I, X=R)
+  ohmRecordMode: 'auto',   // 'auto' or 'manual'
+  ohmFormulaFocus: 'V',    // 'V', 'I', or 'R'
+  ohmPoints: [],           // { id, V, I, R, src }
+  ohmModalOpen: false
 };
 
 // Subtle WebAudio Feedback
@@ -2594,6 +2987,7 @@ function renderAll() {
   renderPreviewWire();
   renderSchematic();
   if (state.schematicModalOpen) renderSchematicModal();
+  updateOhmLiveReadout();
 }
 
 function getTerminalExitVector(compId, termId) {
@@ -4015,22 +4409,32 @@ function updateInspector() {
   zoomBtn.style.display = (c.type === 'ammeter' || c.type === 'voltmeter' || c.type === 'multimeter') ? 'inline-flex' : 'none';
 
   if (c.type === 'battery') {
-    title.textContent = 'แหล่งจ่ายไฟ DC (ปรับโวลต์)';
+    title.textContent = 'แหล่งจ่ายไฟ DC (เลื่อนหรือพิมพ์ค่าโวลต์)';
     body.innerHTML = `
-      <input type="range" min="0" max="30" step="0.5" value="${c.voltageSetting}"
-        oninput="setCompParam('${c.id}', 'voltageSetting', parseFloat(this.value))" />
-      <span class="insp-val" id="inspValText">${c.voltageSetting.toFixed(1)} V</span>
+      <input type="range" id="inspRangeInput" min="0" max="30" step="0.5" value="${Math.min(30, c.voltageSetting)}"
+        oninput="setCompParam('${c.id}', 'voltageSetting', this.value, 'slider')" />
+      <label class="insp-num-wrap" title="พิมพ์ตัวเลขความต่างศักย์ได้โดยตรง (0–300 V)">
+        <input type="number" id="inspNumInput" class="insp-num-input" min="0" max="300" step="any" value="${c.voltageSetting}"
+          oninput="setCompParam('${c.id}', 'voltageSetting', this.value, 'number')"
+          onchange="setCompParam('${c.id}', 'voltageSetting', this.value, 'commit')" />
+        <span class="insp-num-unit">V</span>
+      </label>
       <div class="quick-v-btns">
-        ${[1.5, 3, 6, 9, 12, 15, 24].map(v => `<button class="qv-btn" onclick="setCompParam('${c.id}','voltageSetting',${v},true)">${v}V</button>`).join('')}
+        ${[1.5, 3, 6, 9, 12, 15, 24].map(v => `<button class="qv-btn" onclick="setCompParam('${c.id}','voltageSetting',${v},'quick')">${v}V</button>`).join('')}
       </div>`;
   } else if (c.type === 'resistor') {
-    title.textContent = 'ตัวต้านทาน (ปรับค่า Ω)';
+    title.textContent = 'ตัวต้านทาน (เลื่อนหรือพิมพ์ค่า Ω)';
     body.innerHTML = `
-      <input type="range" min="1" max="500" step="1" value="${c.resistance}"
-        oninput="setCompParam('${c.id}', 'resistance', parseFloat(this.value))" />
-      <span class="insp-val" id="inspValText">${c.resistance} Ω</span>
+      <input type="range" id="inspRangeInput" min="1" max="500" step="1" value="${Math.min(500, c.resistance)}"
+        oninput="setCompParam('${c.id}', 'resistance', this.value, 'slider')" />
+      <label class="insp-num-wrap" title="พิมพ์ตัวเลขความต้านทานได้โดยตรง (0.1–100000 Ω)">
+        <input type="number" id="inspNumInput" class="insp-num-input" min="0.1" max="100000" step="any" value="${c.resistance}"
+          oninput="setCompParam('${c.id}', 'resistance', this.value, 'number')"
+          onchange="setCompParam('${c.id}', 'resistance', this.value, 'commit')" />
+        <span class="insp-num-unit">Ω</span>
+      </label>
       <div class="quick-v-btns">
-        ${[5, 10, 20, 50, 100, 200].map(r => `<button class="qv-btn" onclick="setCompParam('${c.id}','resistance',${r},true)">${r}Ω</button>`).join('')}
+        ${[5, 10, 20, 50, 100, 200].map(r => `<button class="qv-btn" onclick="setCompParam('${c.id}','resistance',${r},'quick')">${r}Ω</button>`).join('')}
       </div>`;
   } else if (c.type === 'wire_resistor') {
     const { R, L, areaM2, mat } = computeWireResistance(c);
@@ -4041,24 +4445,34 @@ function updateInspector() {
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <span style="color:#94a3b8;">ชนิดวัสดุ:</span>
           ${Object.entries(WIRE_MATERIALS).map(([key, m]) =>
-            `<button class="qv-btn ${c.material === key ? 'active' : ''}" onclick="setWireProp('${c.id}','material','${key}')">${m.shortName}</button>`
+            `<button class="qv-btn ${c.material === key ? 'active' : ''}" onclick="setWireProp('${c.id}','material','${key}','quick')">${m.shortName}</button>`
           ).join('')}
         </div>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px;">
             <span>ความยาว L:</span>
-            <input type="range" min="10" max="500" step="10" value="${c.lengthCm}" style="width:110px;"
-              oninput="setWireProp('${c.id}','lengthCm',parseFloat(this.value))" />
-            <span class="insp-val" style="min-width:58px;">${c.lengthCm} cm</span>
+            <input type="range" id="inspWireLRange" min="10" max="500" step="10" value="${Math.min(500, c.lengthCm)}" style="width:96px;"
+              oninput="setWireProp('${c.id}','lengthCm',this.value,'slider')" />
+            <label class="insp-num-wrap">
+              <input type="number" id="inspWireLNum" class="insp-num-input" style="width:52px;" min="1" max="10000" step="any" value="${c.lengthCm}"
+                oninput="setWireProp('${c.id}','lengthCm',this.value,'number')"
+                onchange="setWireProp('${c.id}','lengthCm',this.value,'commit')" />
+              <span class="insp-num-unit">cm</span>
+            </label>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
             <span>ขนาด d:</span>
-            <input type="range" min="0.05" max="2.00" step="0.05" value="${c.diameterMm}" style="width:110px;"
-              oninput="setWireProp('${c.id}','diameterMm',parseFloat(this.value))" />
-            <span class="insp-val" style="min-width:66px;">${c.diameterMm.toFixed(2)} mm</span>
+            <input type="range" id="inspWireDRange" min="0.05" max="2.00" step="0.05" value="${Math.min(2, c.diameterMm)}" style="width:96px;"
+              oninput="setWireProp('${c.id}','diameterMm',this.value,'slider')" />
+            <label class="insp-num-wrap">
+              <input type="number" id="inspWireDNum" class="insp-num-input" style="width:52px;" min="0.01" max="20" step="any" value="${c.diameterMm}"
+                oninput="setWireProp('${c.id}','diameterMm',this.value,'number')"
+                onchange="setWireProp('${c.id}','diameterMm',this.value,'commit')" />
+              <span class="insp-num-unit">mm</span>
+            </label>
           </div>
         </div>
-        <div class="formula-pill">
+        <div class="formula-pill" id="inspWireFormula">
           <span><b>R = ρ·(L/A)</b></span>
           <span>ρ = ${mat.rhoText} Ω·m</span>
           <span>L = ${L.toFixed(2)} m</span>
@@ -4067,11 +4481,16 @@ function updateInspector() {
         </div>
       </div>`;
   } else if (c.type === 'bulb') {
-    title.textContent = 'หลอดไฟ (ปรับความต้านทานไส้หลอด)';
+    title.textContent = 'หลอดไฟ (เลื่อนหรือพิมพ์ค่าความต้านทานไส้หลอด)';
     body.innerHTML = `
-      <input type="range" min="2" max="100" step="1" value="${c.resistance}"
-        oninput="setCompParam('${c.id}', 'resistance', parseFloat(this.value))" />
-      <span class="insp-val" id="inspValText">${c.resistance} Ω</span>`;
+      <input type="range" id="inspRangeInput" min="2" max="100" step="1" value="${Math.min(100, c.resistance)}"
+        oninput="setCompParam('${c.id}', 'resistance', this.value, 'slider')" />
+      <label class="insp-num-wrap" title="พิมพ์ตัวเลขความต้านทานหลอดไฟได้โดยตรง">
+        <input type="number" id="inspNumInput" class="insp-num-input" min="0.5" max="10000" step="any" value="${c.resistance}"
+          oninput="setCompParam('${c.id}', 'resistance', this.value, 'number')"
+          onchange="setCompParam('${c.id}', 'resistance', this.value, 'commit')" />
+        <span class="insp-num-unit">Ω</span>
+      </label>`;
   } else if (c.type === 'switch') {
     title.textContent = 'สวิตช์ไฟฟ้า';
     body.innerHTML = `<button class="btn-pill" onclick="toggleSwitch('${c.id}')">
@@ -4111,26 +4530,93 @@ function updateInspector() {
   }
 }
 
-function setCompParam(compId, key, val, refreshSlider = false) {
+function setCompParam(compId, key, rawVal, source = 'slider') {
   const c = state.components.find(comp => comp.id === compId);
   if (!c) return;
+  let val = parseFloat(rawVal);
+  if (isNaN(val)) {
+    if (source === 'commit') {
+      const numEl = document.getElementById('inspNumInput');
+      if (numEl) numEl.value = c[key];
+    }
+    return;
+  }
+  if (key === 'voltageSetting') val = Math.max(0, Math.min(300, val));
+  else if (c.type === 'bulb') val = Math.max(0.5, Math.min(10000, val));
+  else val = Math.max(0.1, Math.min(100000, val));
+
   c[key] = val;
-  const valEl = document.getElementById('inspValText');
-  if (valEl) valEl.textContent = key === 'voltageSetting' ? `${val.toFixed(1)} V` : `${val} Ω`;
-  if (refreshSlider) updateInspector();
+
+  const rangeEl = document.getElementById('inspRangeInput');
+  const numEl = document.getElementById('inspNumInput');
+  if (rangeEl && source !== 'slider') {
+    const rMax = parseFloat(rangeEl.max);
+    const rMin = parseFloat(rangeEl.min);
+    rangeEl.value = Math.max(rMin, Math.min(rMax, val));
+  }
+  if (numEl && source !== 'number') {
+    numEl.value = val;
+  }
+
   solveCircuit();
   renderAll();
   if (state.rightTab === 'mission') renderMissionPanel();
 }
 
-function setWireProp(compId, key, val) {
+function setWireProp(compId, key, rawVal, source = 'slider') {
   const c = state.components.find(comp => comp.id === compId);
   if (!c) return;
+
+  if (key === 'material') {
+    c.material = rawVal;
+    c.resistance = computeWireResistance(c).R;
+    solveCircuit();
+    renderAll();
+    updateInspector();
+    if (state.rightTab === 'mission') renderMissionPanel();
+    return;
+  }
+
+  let val = parseFloat(rawVal);
+  if (isNaN(val)) {
+    if (source === 'commit') {
+      const el = document.getElementById(key === 'lengthCm' ? 'inspWireLNum' : 'inspWireDNum');
+      if (el) el.value = c[key];
+    }
+    return;
+  }
+  if (key === 'lengthCm') val = Math.max(1, Math.min(10000, val));
+  else if (key === 'diameterMm') val = Math.max(0.01, Math.min(20, val));
+
   c[key] = val;
   c.resistance = computeWireResistance(c).R;
+
+  if (key === 'lengthCm') {
+    const rEl = document.getElementById('inspWireLRange');
+    const nEl = document.getElementById('inspWireLNum');
+    if (rEl && source !== 'slider') rEl.value = Math.max(10, Math.min(500, val));
+    if (nEl && source !== 'number') nEl.value = val;
+  } else if (key === 'diameterMm') {
+    const rEl = document.getElementById('inspWireDRange');
+    const nEl = document.getElementById('inspWireDNum');
+    if (rEl && source !== 'slider') rEl.value = Math.max(0.05, Math.min(2, val));
+    if (nEl && source !== 'number') nEl.value = val;
+  }
+
+  const fEl = document.getElementById('inspWireFormula');
+  if (fEl) {
+    const { R, L, areaM2, mat } = computeWireResistance(c);
+    const areaMm2 = areaM2 * 1e6;
+    fEl.innerHTML = `
+      <span><b>R = ρ·(L/A)</b></span>
+      <span>ρ = ${mat.rhoText} Ω·m</span>
+      <span>L = ${L.toFixed(2)} m</span>
+      <span>A = ${areaMm2.toFixed(3)} mm²</span>
+      <span style="color:#38bdf8; font-weight:700;">⇒ R = ${formatResistance(R)}</span>`;
+  }
+
   solveCircuit();
   renderAll();
-  updateInspector();
   if (state.rightTab === 'mission') renderMissionPanel();
 }
 
@@ -4329,6 +4815,7 @@ function closeModalOnBackdrop(evt, id) {
     if (id === 'meterModalBackdrop') closeMeterModal();
     else if (id === 'multimeterModalBackdrop') closeMultimeterModal();
     else if (id === 'schematicModalBackdrop') closeSchematicModal();
+    else if (id === 'ohmGraphModalBackdrop') closeOhmGraphModal();
   }
 }
 
@@ -4350,8 +4837,10 @@ function setMode(mode) {
   state.mode = mode;
   document.getElementById('btnModeSandbox').classList.toggle('active', mode === 'sandbox');
   document.getElementById('btnModeMission').classList.toggle('active', mode === 'mission');
-  setRightTab(mode === 'mission' ? 'mission' : 'schematic');
-  if (window.innerWidth <= 1024 && mode === 'mission') {
+  document.getElementById('btnModeOhm').classList.toggle('active', mode === 'ohm');
+  const targetTab = mode === 'mission' ? 'mission' : (mode === 'ohm' ? 'ohm' : 'schematic');
+  setRightTab(targetTab);
+  if (window.innerWidth <= 1024 && (mode === 'mission' || mode === 'ohm')) {
     document.getElementById('sidebarRight').classList.add('drawer-open');
     document.getElementById('drawerBackdrop').classList.add('open');
   }
@@ -4361,10 +4850,358 @@ function setRightTab(tab) {
   state.rightTab = tab;
   document.getElementById('rtabSchematic').classList.toggle('active', tab === 'schematic');
   document.getElementById('rtabMission').classList.toggle('active', tab === 'mission');
+  document.getElementById('rtabOhm').classList.toggle('active', tab === 'ohm');
   document.getElementById('panelSchematic').style.display = tab === 'schematic' ? 'flex' : 'none';
   document.getElementById('panelMission').style.display = tab === 'mission' ? 'flex' : 'none';
+  document.getElementById('panelOhm').style.display = tab === 'ohm' ? 'flex' : 'none';
   if (tab === 'schematic') renderSchematic();
-  else renderMissionPanel();
+  else if (tab === 'mission') renderMissionPanel();
+  else if (tab === 'ohm') renderOhmPanel();
+}
+
+// =========================================================================
+// OHM'S LAW (V = I * R) & INTERACTIVE GRAPH ENGINE + PNG EXPORT
+// =========================================================================
+function getLiveCircuitVIR() {
+  // Prefer reading from active Voltmeter & Ammeter if connected and valid, else from main load resistor/bulb/wire
+  const vol = state.components.find(c => c.type === 'voltmeter' && c.activeRange && c.status === 'ok');
+  const amm = state.components.find(c => c.type === 'ammeter' && c.activeRange && c.status === 'ok');
+  const load = state.components.find(c => (c.type === 'resistor' || c.type === 'wire_resistor' || c.type === 'bulb') && Math.abs(c.current) > 1e-6)
+    || state.components.find(c => c.type === 'resistor' || c.type === 'wire_resistor' || c.type === 'bulb');
+  const bat = state.components.find(c => c.type === 'battery');
+
+  let V = 0, I = 0, R = NaN;
+  if (vol) V = Math.abs(vol.voltage);
+  else if (load) V = Math.abs(load.voltage);
+  else if (bat) V = Math.abs(bat.voltageSetting);
+
+  if (amm) I = Math.abs(amm.current);
+  else if (load) I = Math.abs(load.current);
+  else if (bat) I = Math.abs(bat.current);
+
+  if (I > 1e-6 && V > 1e-6) R = V / I;
+  else if (load && load.resistance) R = load.resistance;
+
+  return { V, I, R };
+}
+
+function setOhmFormulaFocus(focus) {
+  state.ohmFormulaFocus = focus;
+  document.getElementById('ohmTriV').classList.toggle('active', focus === 'V');
+  document.getElementById('ohmTriI').classList.toggle('active', focus === 'I');
+  document.getElementById('ohmTriR').classList.toggle('active', focus === 'R');
+  updateOhmLiveReadout();
+}
+
+function setOhmGraphType(type) {
+  state.ohmGraphType = type;
+  document.getElementById('ohmGraphVI').classList.toggle('active', type === 'VI');
+  document.getElementById('ohmGraphIR').classList.toggle('active', type === 'IR');
+  const mVI = document.getElementById('ohmModalBtnVI');
+  const mIR = document.getElementById('ohmModalBtnIR');
+  if (mVI) mVI.classList.toggle('active-toggle', type === 'VI');
+  if (mIR) mIR.classList.toggle('active-toggle', type === 'IR');
+  renderOhmGraph();
+}
+
+function setOhmRecordMode(mode) {
+  state.ohmRecordMode = mode;
+  document.getElementById('ohmRecAuto').classList.toggle('active', mode === 'auto');
+  document.getElementById('ohmRecManual').classList.toggle('active', mode === 'manual');
+  document.getElementById('ohmAutoSection').style.display = mode === 'auto' ? 'flex' : 'none';
+  document.getElementById('ohmManualSection').style.display = mode === 'manual' ? 'flex' : 'none';
+}
+
+function updateOhmLiveReadout() {
+  const { V, I, R } = getLiveCircuitVIR();
+  const elV = document.getElementById('ohmLiveV');
+  const elI = document.getElementById('ohmLiveI');
+  const elR = document.getElementById('ohmLiveR');
+  if (elV) elV.textContent = V.toFixed(2);
+  if (elI) elI.textContent = I.toFixed(3);
+  if (elR) elR.textContent = isFinite(R) ? R.toFixed(1) : '-';
+
+  // Dynamic V = I * R font-size scaling
+  const vSize = Math.round(16 + Math.min(1, V / 24) * 14);
+  const iSize = Math.round(16 + Math.min(1, I / 1.5) * 14);
+  const rSize = Math.round(16 + Math.min(1, (isFinite(R) ? R : 20) / 100) * 14);
+  const eqBox = document.getElementById('ohmDynamicEq');
+  const bar = document.getElementById('ohmFormulaBar');
+  if (eqBox && bar) {
+    if (state.ohmFormulaFocus === 'V') {
+      eqBox.innerHTML = `<span class="ohm-var v" style="font-size:${vSize}px;">V</span><span style="color:#94a3b8;">=</span><span class="ohm-var i" style="font-size:${iSize}px;">I</span><span style="color:#94a3b8;">×</span><span class="ohm-var r" style="font-size:${rSize}px;">R</span>`;
+      bar.innerHTML = `<b>V = I × R</b> • ${I.toFixed(3)} A × ${isFinite(R) ? R.toFixed(1) : '?'} Ω = <b>${V.toFixed(2)} V</b>`;
+    } else if (state.ohmFormulaFocus === 'I') {
+      eqBox.innerHTML = `<span class="ohm-var i" style="font-size:${iSize}px;">I</span><span style="color:#94a3b8;">=</span><span class="ohm-var v" style="font-size:${vSize}px;">V</span><span style="color:#94a3b8;">÷</span><span class="ohm-var r" style="font-size:${rSize}px;">R</span>`;
+      bar.innerHTML = `<b>I = V ÷ R</b> • ${V.toFixed(2)} V ÷ ${isFinite(R) ? R.toFixed(1) : '?'} Ω = <b>${I.toFixed(3)} A</b>`;
+    } else {
+      eqBox.innerHTML = `<span class="ohm-var r" style="font-size:${rSize}px;">R</span><span style="color:#94a3b8;">=</span><span class="ohm-var v" style="font-size:${vSize}px;">V</span><span style="color:#94a3b8;">÷</span><span class="ohm-var i" style="font-size:${iSize}px;">I</span>`;
+      bar.innerHTML = `<b>R = V ÷ I</b> • ${V.toFixed(2)} V ÷ ${I.toFixed(3)} A = <b>${isFinite(R) ? R.toFixed(1) : '-'} Ω</b>`;
+    }
+  }
+}
+
+function recordOhmPointAuto() {
+  const { V, I, R } = getLiveCircuitVIR();
+  if (I <= 1e-6 && V <= 1e-6) {
+    showToast('ยังไม่มีกระแสหรือความต่างศักย์ในวงจร กรุณาต่อวงจรและเปิดสวิตช์ก่อนครับ');
+    return;
+  }
+  state.ohmPoints.push({
+    id: 'p' + (state.nextId++),
+    V: Number(V.toFixed(3)),
+    I: Number(I.toFixed(4)),
+    R: isFinite(R) ? Number(R.toFixed(2)) : (I > 1e-6 ? Number((V / I).toFixed(2)) : 0),
+    src: 'auto'
+  });
+  playClick(820, 0.045);
+  renderOhmPanel();
+  showToast(`บันทึกจุด (${V.toFixed(2)} V, ${I.toFixed(3)} A) ลงกราฟแล้ว`);
+}
+
+function recordOhmPointManual() {
+  const rawV = parseFloat(document.getElementById('ohmInV').value);
+  const rawI = parseFloat(document.getElementById('ohmInI').value);
+  const unitI = document.getElementById('ohmInIUnit').value;
+  const rawR = parseFloat(document.getElementById('ohmInR').value);
+
+  if (isNaN(rawV) || isNaN(rawI) || rawV < 0 || rawI < 0) {
+    showToast('กรุณากรอกค่า V และ I เป็นตัวเลขให้ครบถ้วนครับ');
+    return;
+  }
+  const I_amps = unitI === 'mA' ? rawI / 1000 : rawI;
+  const R_val = (!isNaN(rawR) && rawR > 0) ? rawR : (I_amps > 1e-6 ? rawV / I_amps : 0);
+
+  state.ohmPoints.push({
+    id: 'p' + (state.nextId++),
+    V: Number(rawV.toFixed(3)),
+    I: Number(I_amps.toFixed(4)),
+    R: Number(R_val.toFixed(2)),
+    src: 'manual'
+  });
+  document.getElementById('ohmInV').value = '';
+  document.getElementById('ohmInI').value = '';
+  playClick(820, 0.045);
+  renderOhmPanel();
+  showToast(`เพิ่มจุด (${rawV.toFixed(2)} V, ${I_amps.toFixed(3)} A) ลงกราฟแล้ว`);
+}
+
+function deleteOhmPoint(pid) {
+  state.ohmPoints = state.ohmPoints.filter(p => p.id !== pid);
+  playClick(340, 0.04);
+  renderOhmPanel();
+}
+
+function clearOhmData() {
+  state.ohmPoints = [];
+  playClick(260, 0.05);
+  renderOhmPanel();
+  showToast('ล้างตารางข้อมูลกราฟแล้ว');
+}
+
+function renderOhmPanel() {
+  updateOhmLiveReadout();
+  document.getElementById('ohmPointCount').textContent = state.ohmPoints.length;
+  const tbody = document.getElementById('ohmTableBody');
+  if (state.ohmPoints.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="color:#64748b; padding:10px;">ยังไม่มีข้อมูลที่บันทึก</td></tr>`;
+  } else {
+    tbody.innerHTML = state.ohmPoints.map((p, idx) => `
+      <tr>
+        <td style="color:#94a3b8;">${idx + 1}</td>
+        <td style="color:#38bdf8; font-weight:500;">${p.V.toFixed(2)}</td>
+        <td style="color:#fb7185; font-weight:500;">${p.I.toFixed(3)}</td>
+        <td style="color:#fbbf24;">${p.R > 0 ? p.R.toFixed(1) : '-'}</td>
+        <td><button class="ohm-del-btn" onclick="deleteOhmPoint('${p.id}')" title="ลบจุดนี้">&times;</button></td>
+      </tr>`).join('');
+  }
+  renderOhmGraph();
+}
+
+function buildOhmGraphSVG(W = 360, H = 250, isLarge = false) {
+  const padL = isLarge ? 72 : 48;
+  const padR = isLarge ? 32 : 18;
+  const padT = isLarge ? 42 : 26;
+  const padB = isLarge ? 56 : 38;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const isVI = state.ohmGraphType === 'VI';
+  // สลับแกน X และ Y:
+  // โหมด VI (I-V): แกน X = ความต่างศักย์ V (V), แกน Y = กระแสไฟฟ้า I (A)
+  // โหมด IR (R-I): แกน X = กระแสไฟฟ้า I (A), แกน Y = ความต้านทาน R (Ω)
+  const pts = state.ohmPoints.map(p => ({
+    x: isVI ? p.V : p.I,
+    y: isVI ? p.I : p.R,
+    V: p.V, I: p.I, R: p.R
+  })).filter(p => isFinite(p.x) && isFinite(p.y));
+
+  const maxXRaw = pts.length > 0 ? Math.max(...pts.map(p => p.x)) : (isVI ? 12 : 1.0);
+  const maxYRaw = pts.length > 0 ? Math.max(...pts.map(p => p.y)) : (isVI ? 1.0 : 50);
+  const maxX = Math.max(isVI ? 3 : 0.2, maxXRaw * 1.18);
+  const maxY = Math.max(isVI ? 0.2 : 10, maxYRaw * 1.18);
+
+  const sx = (val) => padL + (val / maxX) * plotW;
+  const sy = (val) => padT + plotH - (val / maxY) * plotH;
+
+  let svg = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+
+  // Title
+  const titleText = isVI
+    ? 'กราฟความสัมพันธ์ระหว่างกระแสไฟฟ้า (I) กับความต่างศักย์ (V)'
+    : 'กราฟความสัมพันธ์ระหว่างความต้านทาน (R) กับกระแสไฟฟ้า (I)';
+  svg += `<text x="${W / 2}" y="${isLarge ? 25 : 16}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="${isLarge ? 15 : 10.5}" font-weight="600" fill="#0f172a">${titleText}</text>`;
+
+  // Grid & Ticks (5 steps)
+  const steps = 5;
+  for (let i = 0; i <= steps; i++) {
+    const gx = padL + (i / steps) * plotW;
+    const gy = padT + (i / steps) * plotH;
+    const xVal = (i / steps) * maxX;
+    const yVal = ((steps - i) / steps) * maxY;
+
+    svg += `<line x1="${gx.toFixed(1)}" y1="${padT}" x2="${gx.toFixed(1)}" y2="${padT + plotH}" stroke="#e2e8f0" stroke-width="1"/>`;
+    svg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${padL + plotW}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+
+    svg += `<text x="${gx.toFixed(1)}" y="${padT + plotH + (isLarge ? 18 : 13)}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="${isLarge ? 12 : 9.5}" fill="#475569">${xVal < 10 ? xVal.toFixed(2) : xVal.toFixed(1)}</text>`;
+    svg += `<text x="${padL - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" font-family="Kanit, sans-serif" font-size="${isLarge ? 12 : 9.5}" fill="#475569">${yVal < 10 ? yVal.toFixed(2) : yVal.toFixed(1)}</text>`;
+  }
+
+  // Axes
+  svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="2"/>`;
+  svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="2"/>`;
+
+  // Axis Labels
+  const xAxisLbl = isVI ? 'ความต่างศักย์ V (V)' : 'กระแสไฟฟ้า I (A)';
+  const yAxisLbl = isVI ? 'กระแสไฟฟ้า I (A)' : 'ความต้านทาน R (Ω)';
+  svg += `<text x="${padL + plotW / 2}" y="${H - (isLarge ? 12 : 6)}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="${isLarge ? 13.5 : 10.5}" font-weight="600" fill="#0f172a">${xAxisLbl}</text>`;
+  svg += `<text x="${isLarge ? 20 : 13}" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 ${isLarge ? 20 : 13} ${padT + plotH / 2})" font-family="Kanit, sans-serif" font-size="${isLarge ? 13.5 : 10.5}" font-weight="600" fill="#0f172a">${yAxisLbl}</text>`;
+
+  let summaryText = 'ยังไม่มีข้อมูลในตาราง • บันทึกอย่างน้อย 2 จุดเพื่อแสดงเส้นแนวโน้มและคำนวณความชัน';
+
+  // Trendline / Curve fitting
+  if (pts.length >= 2) {
+    if (isVI) {
+      // Linear regression through origin: I = slope * V => slope = sum(V*I) / sum(V^2) = 1/R
+      let sumXY = 0, sumXX = 0;
+      for (const p of pts) { sumXY += p.x * p.y; sumXX += p.x * p.x; }
+      const slope = sumXX > 1e-10 ? (sumXY / sumXX) : 0;
+      if (slope > 0) {
+        const endX = Math.min(maxX, maxY / slope);
+        const endY = slope * endX;
+        const calcR = 1 / slope;
+        svg += `<line x1="${sx(0).toFixed(1)}" y1="${sy(0).toFixed(1)}" x2="${sx(endX).toFixed(1)}" y2="${sy(endY).toFixed(1)}" stroke="#0284c7" stroke-width="${isLarge ? 2.8 : 2.2}" stroke-dasharray="6 4"/>`;
+        summaryText = `<b>ความชัน (Slope = ΔI / ΔV) ≈ ${slope.toFixed(4)} A/V</b> • ความต้านทาน R = 1/Slope ≈ <b>${calcR.toFixed(2)} Ω</b>`;
+      }
+    } else {
+      // Inverse curve R = avgV / I
+      const validV = pts.map(p => p.V).filter(v => v > 0);
+      const avgV = validV.length > 0 ? validV.reduce((a, b) => a + b, 0) / validV.length : 0;
+      if (avgV > 0) {
+        let pathD = '';
+        const samples = 50;
+        const minI = Math.max(maxX * 0.04, avgV / maxY);
+        for (let i = 0; i <= samples; i++) {
+          const iVal = minI + (i / samples) * (maxX - minI);
+          const rVal = avgV / iVal;
+          if (rVal > maxY) continue;
+          const cmd = pathD === '' ? 'M' : 'L';
+          pathD += `${cmd} ${sx(iVal).toFixed(1)} ${sy(rVal).toFixed(1)} `;
+        }
+        if (pathD) {
+          svg += `<path d="${pathD}" fill="none" stroke="#0284c7" stroke-width="${isLarge ? 2.8 : 2.2}" stroke-dasharray="6 4"/>`;
+        }
+        summaryText = `<b>ความสัมพันธ์แปรผกผัน (R = V / I)</b> • ค่าเฉลี่ย V ≈ ${avgV.toFixed(2)} V (เมื่อกระแส I ลดลง ความต้านทาน R จะสูงขึ้น)`;
+      }
+    }
+  } else if (pts.length === 1) {
+    summaryText = `บันทึกแล้ว 1 จุด (${pts[0].V.toFixed(2)} V, ${pts[0].I.toFixed(3)} A) • เพิ่มอีกอย่างน้อย 1 จุดเพื่อลากเส้นกราฟ`;
+  }
+
+  // Plot Points
+  pts.forEach((p) => {
+    const px = sx(p.x), py = sy(p.y);
+    svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isLarge ? 6 : 4.5}" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>`;
+    if (isLarge) {
+      svg += `<text x="${(px + 9).toFixed(1)}" y="${(py - 8).toFixed(1)}" font-family="Kanit, sans-serif" font-size="11" font-weight="500" fill="#1e293b">(${p.x.toFixed(isVI ? 1 : 2)}, ${p.y.toFixed(isVI ? 2 : 1)})</text>`;
+    }
+  });
+
+  return { svg, summaryText };
+}
+
+function renderOhmGraph() {
+  const miniSvg = document.getElementById('ohmGraphSvg');
+  if (miniSvg) {
+    const res = buildOhmGraphSVG(360, 250, false);
+    miniSvg.innerHTML = res.svg;
+    const info = document.getElementById('ohmSlopeInfo');
+    if (info) info.innerHTML = res.summaryText;
+  }
+  if (state.ohmModalOpen) {
+    const modalSvg = document.getElementById('ohmGraphModalSvg');
+    const resLarge = buildOhmGraphSVG(760, 440, true);
+    if (modalSvg) modalSvg.innerHTML = resLarge.svg;
+    const modalInfo = document.getElementById('ohmModalSlopeInfo');
+    if (modalInfo) modalInfo.innerHTML = resLarge.summaryText;
+  }
+}
+
+function openOhmGraphModal() {
+  state.ohmModalOpen = true;
+  document.getElementById('ohmGraphModalBackdrop').classList.add('open');
+  const mVI = document.getElementById('ohmModalBtnVI');
+  const mIR = document.getElementById('ohmModalBtnIR');
+  if (mVI) mVI.classList.toggle('active-toggle', state.ohmGraphType === 'VI');
+  if (mIR) mIR.classList.toggle('active-toggle', state.ohmGraphType === 'IR');
+  renderOhmGraph();
+  playClick(660);
+}
+
+function closeOhmGraphModal() {
+  state.ohmModalOpen = false;
+  document.getElementById('ohmGraphModalBackdrop').classList.remove('open');
+}
+
+function downloadOhmGraphPNG() {
+  if (state.ohmPoints.length === 0) {
+    showToast('ยังไม่มีข้อมูลในกราฟ กรุณาบันทึกข้อมูลอย่างน้อย 1 จุดก่อนดาวน์โหลดครับ');
+    return;
+  }
+  const W = 960, H = 620;
+  const res = buildOhmGraphSVG(W, H - 70, true);
+  const studentName = (document.getElementById('ohmStudentName')?.value || '').trim();
+  const cleanSummary = res.summaryText.replace(/<[^>]+>/g, '');
+
+  const footerSvg = `
+    <rect x="0" y="${H - 70}" width="${W}" height="70" fill="#f8fafc"/>
+    <line x1="0" y1="${H - 70}" x2="${W}" y2="${H - 70}" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="24" y="${H - 42}" font-family="Kanit, sans-serif" font-size="14" font-weight="600" fill="#0f172a">${cleanSummary}</text>
+    <text x="24" y="${H - 18}" font-family="Kanit, sans-serif" font-size="12.5" fill="#475569">Phatthana Lab • กฎของโอห์ม (V = IR) • จำนวนข้อมูล ${state.ohmPoints.length} จุด${studentName ? ' • ผู้จัดทำ: ' + studentName : ''}</text>
+  `;
+
+  const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${res.svg}${footerSvg}</svg>`;
+  const blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = W * 2;
+    canvas.height = H * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+
+    const a = document.createElement('a');
+    a.download = `phatthana-lab-ohms-law-${state.ohmGraphType.toLowerCase()}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    showToast('ดาวน์โหลดรูปกราฟ PNG เรียบร้อยแล้ว');
+  };
+  img.src = url;
 }
 
 function loadPreset(presetName) {
@@ -4665,7 +5502,7 @@ function submitMissionAnswer() {
 }
 
 window.addEventListener('keydown', (e) => {
-  if ((e.key === 'Delete' || e.key === 'Backspace') && document.activeElement.tagName !== 'INPUT') {
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
     deleteSelectedComponent();
   } else if (e.key === 'Escape') {
     state.wiringFrom = null;
@@ -4673,6 +5510,7 @@ window.addEventListener('keydown', (e) => {
     closeMeterModal();
     closeMultimeterModal();
     closeSchematicModal();
+    closeOhmGraphModal();
     renderPreviewWire();
   }
 });
