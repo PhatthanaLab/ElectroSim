@@ -1173,9 +1173,30 @@
   .post-label { font-size: 12px; font-weight: 700; color: #fff; }
 
   /* Multimeter Rotary Selector Grid */
+  .mm-casing {
+    background: linear-gradient(155deg, #1e293b 0%, #0f172a 55%, #090d18 100%);
+    border-radius: 20px;
+    padding: 12px;
+    border: 3px solid #f59e0b;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 2px rgba(15, 23, 42, 0.9), 0 14px 36px rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mm-dial-bezel {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    padding: 5px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.65);
+  }
+  .mm-dial-bezel .dial-frame {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+  }
   .mm-selector-wrap {
     display: grid;
-    grid-template-columns: 190px 1fr;
+    grid-template-columns: 206px 1fr;
     gap: 12px;
     align-items: center;
   }
@@ -1341,7 +1362,7 @@
     <div class="brand-logo"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" stroke="#ffffff"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(255,255,255,0.2)"/></svg></div>
     <div>
       <div class="brand-title">Phatthana Lab</div>
-      <div class="brand-sub">สำหรับเรียนรู้เรื่องแบบจำลองวงจรไฟฟ้า</div>
+      <div class="brand-sub">สื่อกาการสอนจำลองการต่อวงจรไฟฟ้า</div>
     </div>
   </div>
 
@@ -1617,7 +1638,7 @@
     <div class="preset-list">
       <button class="preset-btn" onclick="loadPreset('basic')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> วงจรพื้นฐาน (A + V)</button>
       <button class="preset-btn" onclick="loadPreset('wire_lab')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-10 2 5h6"/></svg> ทดลองความต้านทานลวด (Cu vs NiCr)</button>
-      <button class="preset-btn" onclick="loadPreset('series')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="9" width="7" height="6" rx="1.5"/><rect x="14" y="9" width="7" height="6" rx="1.5"/><line x1="10" y1="12" x2="14" y2="12"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg> วงจรอนุกรม (2 ตัวต้านทาน)</button>
+      <button class="preset-btn" onclick="loadPreset('series')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="9" width="7" height="6" rx="1.5"/><rect x="14" y="9" width="7" height="6" rx="1.5"/><line x1="10" y1="12" x2="14" y2="12"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg> วงจรอนุกรม (2 หลอดไฟ)</button>
       <button class="preset-btn" onclick="loadPreset('parallel')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M2 12h4m12 0h4M6 6v12M18 6v12M6 6h12M6 18h12"/><circle cx="12" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/></svg> วงจรขนาน (2 หลอดไฟ)</button>
     </div>
 
@@ -1708,6 +1729,29 @@
           <stop offset="0%" stop-color="#334155"/>
           <stop offset="45%" stop-color="#1e293b"/>
           <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+        <filter id="trArrowGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.6" result="blur1"/>
+          <feMerge>
+            <feMergeNode in="blur1"/>
+            <feMergeNode in="blur1"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <linearGradient id="mmHolsterGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fbbf24"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+        <linearGradient id="mmBodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="35%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+        <linearGradient id="mmGlassSheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+          <stop offset="42%" stop-color="#ffffff" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <g id="layerComponents"></g>
@@ -1961,9 +2005,11 @@
       <button class="modal-close" onclick="closeMultimeterModal()">&times;</button>
     </div>
 
-    <div class="meter-casing">
-      <div class="dial-frame">
-        <svg id="modalMultimeterDialSvg" viewBox="0 0 540 310" width="100%" style="display:block;"></svg>
+    <div class="mm-casing">
+      <div class="mm-dial-bezel">
+        <div class="dial-frame">
+          <svg id="modalMultimeterDialSvg" viewBox="0 0 540 300" width="100%" style="display:block;"></svg>
+        </div>
       </div>
 
       <div class="meter-status-strip">
@@ -1976,8 +2022,8 @@
 
       <!-- Rotary Knob + Range Buttons -->
       <div class="mm-selector-wrap">
-        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-          <svg id="mmRotarySvg" viewBox="0 0 180 180" width="165" height="165" style="display:block;"></svg>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px;">
+          <svg id="mmRotarySvg" viewBox="0 0 210 210" width="188" height="188" style="display:block;"></svg>
           <div style="display:flex; gap:6px;">
             <button class="btn-pill" style="padding:4px 9px; font-size:11.5px; border-color:#ef4444; color:#fecaca;" onclick="startQuickProbeFromModal('pos')"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg> จิ้มขั้วแดง (+)</button>
             <button class="btn-pill" style="padding:4px 9px; font-size:11.5px; border-color:#94a3b8;" onclick="startQuickProbeFromModal('neg')"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg> จิ้มขั้วดำ (−)</button>
@@ -2353,6 +2399,7 @@ function createComponentObject(type, x, y, opts = {}) {
     base.resistance = opts.resistance ?? 20;
   } else if (type === 'bulb') {
     base.resistance = opts.resistance ?? 10;
+    base.broken = opts.broken ?? false;
   } else if (type === 'wire_resistor') {
     base.material = opts.material ?? 'nichrome';
     base.lengthCm = opts.lengthCm ?? 100;
@@ -2614,7 +2661,8 @@ function solveCircuit(dtSec = 0) {
     if (c.type === 'battery') {
       baseVSources.push({ nPos: getNode(c.id, 'pos'), nNeg: getNode(c.id, 'neg'), V: c.voltageSetting, rInt: 0.01, comp: c, kind: 'battery' });
     } else if (c.type === 'resistor' || c.type === 'bulb' || c.type === 'wire_resistor') {
-      baseResistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: Math.max(0.001, c.resistance), comp: c });
+      const rEff = (c.type === 'bulb' && c.broken) ? 1e9 : Math.max(0.001, c.resistance);
+      baseResistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: rEff, comp: c });
     } else if (c.type === 'switch') {
       baseResistors.push({ n1: getNode(c.id, 'a'), n2: getNode(c.id, 'b'), R: c.closed ? 0.005 : 1e9, comp: c });
     } else if (c.type === 'ammeter' && c.activeRange) {
@@ -3152,7 +3200,7 @@ function buildAnalogDialSVG(type, activeRangeId, needleFrac, isModal = false, st
 // Analog Multimeter Multi-Scale Dial (Ohm Top Scale + DCV/DCmA Linear Scales)
 function buildMultimeterDialSVG(mmRangeId, needleFrac, isModal = false, status = 'ok', compId = '') {
   const rg = MULTIMETER_RANGES.find(r => r.id === mmRangeId) || MULTIMETER_RANGES[0];
-  const cx = 270, cy = 292;
+  const cx = 270, cy = 282;
   const startDeg = -50, endDeg = 50, sweepDeg = 100;
   const polar = (r, deg) => {
     const rad = (deg - 90) * Math.PI / 180;
@@ -3163,20 +3211,60 @@ function buildMultimeterDialSVG(mmRangeId, needleFrac, isModal = false, status =
     return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
   };
 
-  let svg = `<rect x="0" y="0" width="540" height="310" fill="url(#dialBgGrad)" />`;
+  const uid = isModal ? 'm' : 'w';
+  let svg = `<defs>
+    <linearGradient id="mmFaceBg_${uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="mmMirror_${uid}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="28%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="74%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="mmGlass_${uid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mmPivot_${uid}" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>`;
 
-  // Highlight active band
-  const bandMap = { OHM: 252, '30': 210, '15': 185, '10': 162, '50': 139 };
+  // Instrument Face Background & Subtle Inner Frame
+  svg += `<rect x="0" y="0" width="540" height="300" fill="url(#mmFaceBg_${uid})" />`;
+  svg += `<rect x="6" y="6" width="528" height="288" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>`;
+
+  // Highlight active band (crisp amber/cyan/green tint according to mode)
+  const bandMap = { OHM: 242, '30': 194, '15': 173, '10': 152, '50': 131 };
+  const highlightColor = rg.group === 'OHM' ? '#bbf7d0' : (rg.group === 'DCA' ? '#fecdd3' : '#fef08a');
+  const highlightBorder = rg.group === 'OHM' ? '#22c55e' : (rg.group === 'DCA' ? '#f43f5e' : '#f59e0b');
   if (rg.scaleBand && bandMap[rg.scaleBand]) {
     const hr = bandMap[rg.scaleBand];
-    svg += `<path d="${arcPath(hr, startDeg - 3, endDeg + 6)}" fill="none" stroke="#fef08a" stroke-width="21" stroke-linecap="round" opacity="0.95"/>`;
-    svg += `<path d="${arcPath(hr, startDeg - 3, endDeg + 6)}" fill="none" stroke="#f59e0b" stroke-width="23" stroke-linecap="round" opacity="0.25"/>`;
+    svg += `<path d="${arcPath(hr, startDeg - 2.5, endDeg + 6)}" fill="none" stroke="${highlightColor}" stroke-width="19" stroke-linecap="round" opacity="0.92"/>`;
+    svg += `<path d="${arcPath(hr, startDeg - 2.5, endDeg + 6)}" fill="none" stroke="${highlightBorder}" stroke-width="21" stroke-linecap="round" opacity="0.22"/>`;
   }
 
   // --- 1. TOP OHM SCALE (Non-linear, R_mid = 20, Right=0, Left=∞) ---
   const ohmActive = rg.group === 'OHM';
-  const ohmOpacity = rg.group === 'OFF' ? 0.7 : (ohmActive ? 1 : 0.32);
-  svg += `<path d="${arcPath(238, startDeg, endDeg)}" fill="none" stroke="#15803d" stroke-width="1.8" opacity="${ohmOpacity}"/>`;
+  const ohmOpacity = rg.group === 'OFF' ? 0.72 : (ohmActive ? 1 : 0.34);
+  svg += `<path d="${arcPath(226, startDeg, endDeg)}" fill="none" stroke="#15803d" stroke-width="2" opacity="${ohmOpacity}"/>`;
+
+  // Fine minor ticks on Ohm scale
+  const ohmMinorVals = [1000, 300, 150, 70, 40, 25, 15, 8, 6, 4, 3, 1.5, 0.5];
+  for (const mv of ohmMinorVals) {
+    const f = 20 / (20 + mv);
+    const deg = startDeg + f * sweepDeg;
+    const p1 = polar(222, deg), p2 = polar(230, deg);
+    svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#16a34a" stroke-width="1.2" opacity="${ohmOpacity}"/>`;
+  }
+
   const ohmTicks = [
     { v: Infinity, txt: '∞' }, { v: 500, txt: '500' }, { v: 200, txt: '200' },
     { v: 100, txt: '100' }, { v: 50, txt: '50' }, { v: 30, txt: '30' },
@@ -3186,79 +3274,99 @@ function buildMultimeterDialSVG(mmRangeId, needleFrac, isModal = false, status =
   for (const ot of ohmTicks) {
     const f = ot.v === Infinity ? 0 : (20 / (20 + ot.v));
     const deg = startDeg + f * sweepDeg;
-    const p1 = polar(232, deg), p2 = polar(243, deg), pt = polar(255, deg);
-    svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#166534" stroke-width="1.8" opacity="${ohmOpacity}"/>`;
+    const p1 = polar(220, deg), p2 = polar(232, deg), pt = polar(244, deg);
+    svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#15803d" stroke-width="1.9" opacity="${ohmOpacity}"/>`;
     svg += `<text x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
       transform="rotate(${deg.toFixed(1)} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"
-      font-family="Kanit, sans-serif" font-size="${ohmActive ? 13 : 11}" font-weight="${ohmActive ? 700 : 500}"
+      font-family="Kanit, sans-serif" font-size="${ohmActive ? 12.5 : 10.5}" font-weight="${ohmActive ? 700 : 500}"
       fill="#14532d" opacity="${ohmOpacity}">${ot.txt}</text>`;
   }
-  const ohmTag = polar(252, endDeg + 6);
+  const ohmTag = polar(242, endDeg + 6.5);
   svg += `<text x="${ohmTag.x.toFixed(1)}" y="${ohmTag.y.toFixed(1)}" font-family="Kanit, sans-serif" font-size="14" font-weight="700" fill="#15803d" opacity="${ohmOpacity}">Ω</text>`;
 
-  // Mirror strip
-  svg += `<path d="${arcPath(224, startDeg, endDeg)}" fill="none" stroke="url(#mirrorStrip)" stroke-width="8" opacity="0.5"/>`;
+  // Realistic Anti-Parallax Mirror Strip
+  svg += `<path d="${arcPath(213, startDeg - 1, endDeg + 1)}" fill="none" stroke="#64748b" stroke-width="9.5" opacity="0.28"/>`;
+  svg += `<path d="${arcPath(213, startDeg - 1, endDeg + 1)}" fill="none" stroke="url(#mmMirror_${uid})" stroke-width="7.8" opacity="0.9"/>`;
 
   // --- 2. LINEAR DCV / DCmA SCALE ARC ---
-  svg += `<path d="${arcPath(218, startDeg, endDeg)}" fill="none" stroke="#0f172a" stroke-width="1.6"/>`;
+  svg += `<path d="${arcPath(206, startDeg, endDeg)}" fill="none" stroke="#0f172a" stroke-width="1.8"/>`;
   for (let i = 0; i <= 50; i++) {
     const deg = startDeg + (i / 50) * sweepDeg;
     const isMaj = i % 10 === 0;
     const isMid = i % 5 === 0 && !isMaj;
-    const p1 = polar(218 - (isMaj ? 7 : (isMid ? 5 : 3)), deg);
-    const p2 = polar(218 + (isMaj ? 4 : 0), deg);
-    svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#0f172a" stroke-width="${isMaj ? 2 : 1}"/>`;
+    const p1 = polar(206 - (isMaj ? 7.5 : (isMid ? 5 : 3)), deg);
+    const p2 = polar(206 + (isMaj ? 3.5 : 0), deg);
+    svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#0f172a" stroke-width="${isMaj ? 2.1 : (isMid ? 1.4 : 0.95)}"/>`;
   }
 
   const linearBands = [
-    { key: '30', r: 204, label: '30/300/3V', ticks: [0, 5, 10, 15, 20, 25, 30] },
-    { key: '15', r: 183, label: '15V',       ticks: [0, 3, 6, 9, 12, 15] },
-    { key: '10', r: 162, label: '10/100mA',  ticks: [0, 2, 4, 6, 8, 10] },
-    { key: '50', r: 141, label: '500mA/5A',  ticks: [0, 10, 20, 30, 40, 50] }
+    { key: '30', r: 193, label: '30/300/3V', ticks: [0, 5, 10, 15, 20, 25, 30], actFill: '#0369a1' },
+    { key: '15', r: 172, label: '15V',       ticks: [0, 3, 6, 9, 12, 15],       actFill: '#92400e' },
+    { key: '10', r: 151, label: '10/100mA',  ticks: [0, 2, 4, 6, 8, 10],        actFill: '#be123c' },
+    { key: '50', r: 130, label: '500mA/5A',  ticks: [0, 10, 20, 30, 40, 50],    actFill: '#be123c' }
   ];
 
   for (const lb of linearBands) {
     const isAct = rg.scaleBand === lb.key;
-    const op = rg.group === 'OFF' ? 0.65 : (isAct ? 1 : 0.28);
+    const op = rg.group === 'OFF' ? 0.65 : (isAct ? 1 : 0.30);
     const n = lb.ticks.length - 1;
     lb.ticks.forEach((v, idx) => {
       const deg = startDeg + (idx / n) * sweepDeg;
       const p = polar(lb.r, deg);
       svg += `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
         transform="rotate(${deg.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})"
-        font-family="Kanit, sans-serif" font-size="${isAct ? 13.5 : 11}" font-weight="${isAct ? 700 : 500}"
-        fill="${isAct ? '#78350f' : '#334155'}" opacity="${op}">${v}</text>`;
+        font-family="Kanit, sans-serif" font-size="${isAct ? 13 : 10.5}" font-weight="${isAct ? 700 : 500}"
+        fill="${isAct ? lb.actFill : '#334155'}" opacity="${op}">${v}</text>`;
     });
-    const tp = polar(lb.r, endDeg + 5.5);
-    svg += `<text x="${tp.x.toFixed(1)}" y="${tp.y.toFixed(1)}" font-family="Kanit, sans-serif" font-size="9.5" font-weight="${isAct ? 700 : 500}" fill="${isAct ? '#b45309' : '#475569'}" opacity="${op}">${lb.label}</text>`;
+    const tp = polar(lb.r, endDeg + 6.5);
+    svg += `<text x="${tp.x.toFixed(1)}" y="${tp.y.toFixed(1)}" text-anchor="start" dominant-baseline="middle"
+      font-family="Kanit, sans-serif" font-size="${isAct ? 10.2 : 9}" font-weight="${isAct ? 700 : 500}"
+      fill="${isAct ? lb.actFill : '#475569'}" opacity="${op}">${lb.label}</text>`;
   }
 
-  svg += `<text x="${cx}" y="226" text-anchor="middle" font-family="Kanit, sans-serif" font-size="14" font-weight="700" fill="#0f172a">DCV • DCmA • Ω</text>`;
-  svg += `<text x="${cx}" y="243" text-anchor="middle" font-family="Kanit, sans-serif" font-size="11" fill="#64748b">PHATTHANA YX-360</text>`;
+  // Brand Plate & Precision Markings
+  svg += `<rect x="212" y="191" width="116" height="20" rx="4" fill="#0f172a"/>`;
+  svg += `<text x="${cx}" y="205" text-anchor="middle" font-family="Mitr, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="#facc15">PHATTHANA</text>`;
+  svg += `<text x="${cx}" y="226" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">DCV • DCmA • Ω</text>`;
+  svg += `<text x="${cx}" y="241" text-anchor="middle" font-family="Kanit, sans-serif" font-size="10" fill="#64748b">MODEL YX-360TR  |  20kΩ/V DC</text>`;
 
-  // Needle
+  // Stopper Pins
+  const lp = polar(206, startDeg - 4.2);
+  const rp = polar(206, endDeg + 4.2);
+  svg += `<circle cx="${lp.x.toFixed(1)}" cy="${lp.y.toFixed(1)}" r="3.2" fill="#334155" stroke="#94a3b8" stroke-width="1"/>`;
+  svg += `<circle cx="${rp.x.toFixed(1)}" cy="${rp.y.toFixed(1)}" r="3.2" fill="#334155" stroke="#94a3b8" stroke-width="1"/>`;
+
+  // Tapered Precision Needle
   const clamped = Math.max(-0.085, Math.min(1.08, needleFrac));
   const needleDeg = startDeg + clamped * sweepDeg;
   const needleColor = (status === 'overload' || status === 'short' || status === 'live_ohm') ? '#dc2626' : '#e11d48';
   const needleId = isModal ? `needle-modal-${compId}` : `needle-wb-${compId}`;
 
   svg += `<g id="${needleId}" data-cx="${cx}" data-cy="${cy}" transform="rotate(${needleDeg.toFixed(2)} ${cx} ${cy})">
-    <line x1="${cx}" y1="${cy + 20}" x2="${cx}" y2="${cy - 246}" stroke="rgba(0,0,0,0.2)" stroke-width="3.2" stroke-linecap="round" transform="translate(2,2)"/>
-    <line x1="${cx}" y1="${cy + 20}" x2="${cx}" y2="${cy - 246}" stroke="${needleColor}" stroke-width="2.4" stroke-linecap="round"/>
+    <polygon points="${cx - 2.4},${cy + 14} ${cx + 2.4},${cy + 14} ${cx + 0.7},${cy - 236} ${cx - 0.7},${cy - 236}" fill="rgba(15,23,42,0.22)" transform="translate(2.5, 2.5)"/>
+    <polygon points="${cx - 2.4},${cy + 14} ${cx + 2.4},${cy + 14} ${cx + 0.7},${cy - 236} ${cx - 0.7},${cy - 236}" fill="${needleColor}"/>
+    <circle cx="${cx}" cy="${cy - 28}" r="3.2" fill="${needleColor}"/>
   </g>`;
 
-  svg += `<rect x="0" y="270" width="540" height="40" fill="#e2e8f0" opacity="0.9"/>`;
-  svg += `<circle cx="${cx}" cy="${cy}" r="15" fill="#334155" stroke="#94a3b8" stroke-width="3"/>`;
+  // Lower Shroud & 3D Pivot Hub with Zero-Adjust Screw
+  svg += `<path d="M 0 258 L 540 258 L 540 300 L 0 300 Z" fill="#cbd5e1" opacity="0.92"/>`;
+  svg += `<line x1="0" y1="258" x2="540" y2="258" stroke="#94a3b8" stroke-width="1.5"/>`;
+  svg += `<circle cx="${cx}" cy="${cy}" r="22" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>`;
+  svg += `<circle cx="${cx}" cy="${cy}" r="14" fill="url(#mmPivot_${uid})" stroke="#94a3b8" stroke-width="1.8"/>`;
+  svg += `<line x1="${cx - 7}" y1="${cy}" x2="${cx + 7}" y2="${cy}" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>`;
+
+  // Subtle Glass Glare Overlay
+  svg += `<polygon points="0,0 310,0 130,258 0,258" fill="url(#mmGlass_${uid})" pointer-events="none"/>`;
 
   if (status === 'live_ohm') {
-    svg += `<g><rect x="135" y="244" width="270" height="24" rx="12" fill="#dc2626"/>
-      <text x="270" y="260" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#fff">ห้ามวัด Ω ขณะจ่ายไฟในวงจร</text></g>`;
+    svg += `<g><rect x="135" y="232" width="270" height="24" rx="12" fill="#dc2626"/>
+      <text x="270" y="248" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#fff">ห้ามวัด Ω ขณะจ่ายไฟในวงจร</text></g>`;
   } else if (status === 'overload' || status === 'short') {
-    svg += `<g><rect x="170" y="244" width="200" height="24" rx="12" fill="#dc2626"/>
-      <text x="270" y="260" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#fff">เกินย่านวัด (OVERLOAD)</text></g>`;
+    svg += `<g><rect x="170" y="232" width="200" height="24" rx="12" fill="#dc2626"/>
+      <text x="270" y="248" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#fff">เกินย่านวัด (OVERLOAD)</text></g>`;
   } else if (status === 'reversed') {
-    svg += `<g><rect x="175" y="244" width="190" height="24" rx="12" fill="#ea580c"/>
-      <text x="270" y="260" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#fff">ต่อสลับขั้ว (+/-)</text></g>`;
+    svg += `<g><rect x="175" y="232" width="190" height="24" rx="12" fill="#ea580c"/>
+      <text x="270" y="248" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#fff">ต่อสลับขั้ว (+/-)</text></g>`;
   }
 
   return svg;
@@ -3370,20 +3478,34 @@ function renderComponents() {
           <text x="44" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0">−</text>
         </g>`;
     } else if (c.type === 'bulb') {
-      const glow = Math.min(1, Math.pow(c.power / 6, 0.55));
-      const bulbFill = glow > 0.03 ? `rgba(254, 240, 138, ${0.35 + glow * 0.65})` : 'rgba(241, 245, 249, 0.8)';
-      const filCol = glow > 0.03 ? '#f59e0b' : '#64748b';
+      const isBroken = !!c.broken;
+      const glow = isBroken ? 0 : Math.min(1, Math.pow(c.power / 6, 0.55));
+      const bulbFill = isBroken
+        ? 'rgba(203, 213, 225, 0.76)'
+        : (glow > 0.03 ? `rgba(254, 240, 138, ${0.35 + glow * 0.65})` : 'rgba(241, 245, 249, 0.8)');
+      const filCol = isBroken ? '#475569' : (glow > 0.03 ? '#f59e0b' : '#64748b');
       body = `
         <rect class="comp-selection-ring" x="-52" y="-56" width="104" height="102" rx="16" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
         ${glow > 0.04 ? `<circle cx="0" cy="-16" r="${26 + glow * 28}" fill="#fde047" opacity="${(glow * 0.65).toFixed(2)}" filter="url(#bulbGlow)" pointer-events="none"/>` : ''}
         <g filter="url(#dropShadow)">
           <rect x="-44" y="16" width="88" height="24" rx="8" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>
           <rect x="-15" y="4" width="30" height="16" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-          <circle cx="0" cy="-16" r="24" fill="${bulbFill}" stroke="#94a3b8" stroke-width="2.5"/>
-          <ellipse cx="-8" cy="-24" rx="6" ry="9" fill="#ffffff" opacity="0.55" transform="rotate(-20 -8 -24)"/>
-          <path d="M -7 4 L -7 -12 Q -3 -24 0 -14 Q 3 -24 7 -12 L 7 4" fill="none" stroke="${filCol}" stroke-width="${glow > 0.1 ? 3 : 2}" stroke-linecap="round"/>
+          <circle cx="0" cy="-16" r="24" fill="${bulbFill}" stroke="${isBroken ? '#ef4444' : '#94a3b8'}" stroke-width="2.5"/>
+          ${isBroken ? `
+            <!-- Broken Filament (split gap) & Glass Crack Lines -->
+            <path d="M -7 4 L -7 -12 L -3 -18" fill="none" stroke="${filCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 7 4 L 7 -12 L 4 -15" fill="none" stroke="${filCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M -14 -32 L -4 -22 L -9 -14 L 2 -7" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M 14 -28 L 7 -19 L 13 -12" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="16" cy="-32" r="9" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="12.5" y1="-35.5" x2="19.5" y2="-28.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="19.5" y1="-35.5" x2="12.5" y2="-28.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+          ` : `
+            <ellipse cx="-8" cy="-24" rx="6" ry="9" fill="#ffffff" opacity="0.55" transform="rotate(-20 -8 -24)"/>
+            <path d="M -7 4 L -7 -12 Q -3 -24 0 -14 Q 3 -24 7 -12 L 7 4" fill="none" stroke="${filCol}" stroke-width="${glow > 0.1 ? 3 : 2}" stroke-linecap="round"/>
+          `}
         </g>
-        <text x="0" y="54" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">หลอดไฟ (${c.resistance} Ω)</text>`;
+        <text x="0" y="54" text-anchor="middle" font-size="11.5" font-weight="600" fill="${isBroken ? '#dc2626' : '#475569'}">${isBroken ? 'หลอดไฟ (พัง/ขาด)' : `หลอดไฟ (${c.resistance} Ω)`}</text>`;
     } else if (c.type === 'resistor') {
       const bands = getResistorBands(c.resistance);
       body = `
@@ -3563,13 +3685,16 @@ function renderComponents() {
           <!-- Beveled Flat Face Highlight -->
           <line x1="-19" y1="-16" x2="-19" y2="16" stroke="#ffffff" stroke-width="1.8" opacity="0.22"/>
 
-          <!-- Internal BJT Schematic Symbol with Crisp, Distinct Colored Triangle Arrow -->
+          <!-- Internal BJT Schematic Symbol with End-Tip Glowing Triangle Arrow -->
           <line x1="-11" y1="-12" x2="-11" y2="12" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
-          <line x1="-11" y1="-4.5" x2="10" y2="-14.5" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="-11" y1="4.5" x2="10" y2="14.5" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="-11" y1="-4.5" x2="10.5" y2="-14.8" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
           ${isPNP
-            ? `<polygon points="-7.6,6.1 -1.9,13.9 2.0,5.6" fill="${accentCol}" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round"/>`
-            : `<polygon points="7.5,13.3 -2.2,13.8 1.8,5.5" fill="${accentCol}" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round"/>`}
+            ? `<line x1="-1.4" y1="9.1" x2="10.5" y2="14.8" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+               <polygon points="-9.7,5.1 -3.6,13.6 0.7,4.6" fill="${accentCol}" filter="url(#trArrowGlow)" opacity="0.95"/>
+               <polygon points="-9.7,5.1 -3.6,13.6 0.7,4.6" fill="${accentCol}" stroke="#ffffff" stroke-width="1.05" stroke-linejoin="round"/>`
+            : `<line x1="-11" y1="4.5" x2="2.2" y2="10.8" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+               <polygon points="10.5,14.8 0.0,15.3 4.4,6.3" fill="${accentCol}" filter="url(#trArrowGlow)" opacity="0.95"/>
+               <polygon points="10.5,14.8 0.0,15.3 4.4,6.3" fill="${accentCol}" stroke="#ffffff" stroke-width="1.05" stroke-linejoin="round"/>`}
 
           <!-- Status LED Dot on Package -->
           <circle cx="15" cy="0" r="3" fill="${c.isOn ? '#34d399' : '#475569'}"/>
@@ -3603,25 +3728,40 @@ function renderComponents() {
     } else if (c.type === 'multimeter') {
       const rg = MULTIMETER_RANGES.find(r => r.id === c.mmRange) || MULTIMETER_RANGES[0];
       const miniDial = buildMultimeterDialSVG(c.mmRange, c.needleFraction, false, c.status, c.id);
+      const modeCol = rg.group === 'DCV' ? '#38bdf8' : (rg.group === 'DCA' ? '#fb7185' : (rg.group === 'OHM' ? '#4ade80' : '#94a3b8'));
       body = `
-        <rect class="comp-selection-ring" x="-78" y="-88" width="156" height="176" rx="18" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
+        <rect class="comp-selection-ring" x="-80" y="-92" width="160" height="184" rx="20" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 4"/>
         <g filter="url(#dropShadow)">
-          <rect x="-68" y="-80" width="136" height="162" rx="16" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
-          <g transform="translate(-60, -72) scale(0.222)">
-            <rect x="0" y="0" width="540" height="310" rx="20" fill="#fff"/>
+          <!-- Rugged Amber-Gold Protective Rubber Holster -->
+          <rect x="-71" y="-84" width="142" height="170" rx="18" fill="url(#mmHolsterGrad)" stroke="#78350f" stroke-width="2.2"/>
+          <!-- Inner Dark Graphite Instrument Faceplate -->
+          <rect x="-65" y="-78" width="130" height="158" rx="13" fill="url(#mmBodyGrad)" stroke="#0f172a" stroke-width="2"/>
+          <!-- Recessed Dial Window Bezel -->
+          <rect x="-60" y="-73" width="120" height="68" rx="7" fill="#09090b" stroke="#475569" stroke-width="1.5"/>
+          <g transform="translate(-58.5, -71.5) scale(0.2167)">
+            <rect x="0" y="0" width="540" height="300" rx="18" fill="#fff"/>
             ${miniDial}
           </g>
-          <rect x="-60" y="-72" width="120" height="69" rx="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <!-- Mini Rotary Knob -->
-          <circle cx="0" cy="30" r="22" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-          <g transform="rotate(${rg.angle} 0 30)">
-            <rect x="-3.5" y="12" width="7" height="32" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-            <circle cx="0" cy="17" r="2.8" fill="#facc15"/>
+          <rect x="-58.5" y="-71.5" width="117" height="65" rx="5" fill="none" stroke="#64748b" stroke-width="1.4"/>
+
+          <!-- Color-Coded Mode Arc Ring around Mini Rotary Switch -->
+          <circle cx="0" cy="36" r="27" fill="#0b1220" stroke="#334155" stroke-width="1.8"/>
+          <path d="M -22 25 A 24.5 24.5 0 0 1 -10 14" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M -5 12 A 24.5 24.5 0 0 1 19 20" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 22 26 A 24.5 24.5 0 0 1 6 59" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- 3D Mini Rotary Knob -->
+          <circle cx="0" cy="36" r="18" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+          <g transform="rotate(${rg.angle} 0 36)">
+            <rect x="-3.8" y="19" width="7.6" height="34" rx="3.5" fill="#334155" stroke="#cbd5e1" stroke-width="1.1"/>
+            <polygon points="0,20 -3.2,26 3.2,26" fill="#facc15"/>
           </g>
-          <!-- Zoom & Range Button -->
+
+          <!-- Mode Indicator LED & Zoom Button -->
           <g class="meter-zoom-btn" onclick="openMultimeterModal('${c.id}', event)" style="cursor:pointer;">
-            <rect x="-56" y="0" width="112" height="19" rx="9.5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
-            <text x="0" y="13" text-anchor="middle" font-size="10.2" font-weight="600" fill="#fff">ขยาย • ${rg.group === 'OFF' ? 'OFF' : rg.group + ' ' + rg.label}</text>
+            <rect x="-57" y="-2" width="114" height="19" rx="9.5" fill="#0f172a" stroke="${modeCol}" stroke-width="1.3"/>
+            <circle cx="-46" cy="7.5" r="3" fill="${modeCol}"/>
+            <text x="4" y="11" text-anchor="middle" font-size="9.8" font-weight="600" fill="#f8fafc">ขยาย • ${rg.group === 'OFF' ? 'OFF' : rg.group + ' ' + rg.label}</text>
           </g>
         </g>`;
     } else if (c.type === 'clamp_ammeter') {
@@ -3890,14 +4030,15 @@ function drawSchSymbol(c, cx, cy, orientation = 'H', flipped = false, labelPos =
         fill="none" stroke="${strokeCol}" stroke-width="2.6" stroke-linejoin="round"/>
       <text x="0" y="${labelPos === 'top' ? -18 : 28}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="13" font-weight="600" fill="#0f172a">${lbl}</text>`;
   } else if (c.type === 'bulb') {
-    const lit = c.power > 0.25;
+    const isBroken = !!c.broken;
+    const lit = !isBroken && c.power > 0.25;
     sym = `
       <line x1="-30" y1="0" x2="-18" y2="0" stroke="#0f172a" stroke-width="2.6"/>
       <line x1="18" y1="0" x2="30" y2="0" stroke="#0f172a" stroke-width="2.6"/>
-      <circle cx="0" cy="0" r="18" fill="${lit ? '#fef08a' : '#ffffff'}" stroke="#0f172a" stroke-width="2.6"/>
-      <line x1="-12.5" y1="-12.5" x2="12.5" y2="12.5" stroke="#0f172a" stroke-width="2.2"/>
-      <line x1="-12.5" y1="12.5" x2="12.5" y2="-12.5" stroke="#0f172a" stroke-width="2.2"/>
-      <text x="0" y="${lblY}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="#334155">หลอดไฟ (${c.resistance} Ω)</text>`;
+      <circle cx="0" cy="0" r="18" fill="${isBroken ? '#fee2e2' : (lit ? '#fef08a' : '#ffffff')}" stroke="${isBroken ? '#dc2626' : '#0f172a'}" stroke-width="2.6" ${isBroken ? 'stroke-dasharray="5 3"' : ''}/>
+      <line x1="-12.5" y1="-12.5" x2="12.5" y2="12.5" stroke="${isBroken ? '#dc2626' : '#0f172a'}" stroke-width="2.2"/>
+      <line x1="-12.5" y1="12.5" x2="12.5" y2="-12.5" stroke="${isBroken ? '#dc2626' : '#0f172a'}" stroke-width="2.2"/>
+      <text x="0" y="${lblY}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="12" font-weight="600" fill="${isBroken ? '#dc2626' : '#334155'}">${isBroken ? 'หลอดไฟ (พัง/ขาด)' : `หลอดไฟ (${c.resistance} Ω)`}</text>`;
   } else if (c.type === 'switch') {
     sym = `
       <line x1="-30" y1="0" x2="-15" y2="0" stroke="#0f172a" stroke-width="2.6"/>
@@ -3987,8 +4128,8 @@ function drawSchSymbol(c, cx, cy, orientation = 'H', flipped = false, labelPos =
       <line x1="-8" y1="5" x2="12" y2="16" stroke="#0f172a" stroke-width="2.4"/>
       <line x1="12" y1="16" x2="12" y2="28" stroke="#0f172a" stroke-width="2.4"/>
       ${isPNP
-        ? `<polygon points="-4.4,7.0 0.5,14.6 4.7,7.1" fill="#0f172a"/>`
-        : `<polygon points="9.6,14.7 0.5,14.6 4.7,7.1" fill="#0f172a"/>`}
+        ? `<polygon points="-6.4,5.9 -1.1,13.9 3.2,6.0" fill="#0f172a"/>`
+        : `<polygon points="12.0,16.0 2.4,15.8 6.7,8.0" fill="#0f172a"/>`}
       <text x="0" y="${lblY + 4}" text-anchor="middle" font-family="Kanit, sans-serif" font-size="11.5" font-weight="600" fill="#334155">${c.trType || 'NPN'}</text>`;
   }
 
@@ -4912,6 +5053,18 @@ svgEl.addEventListener('wheel', (e) => {
   zoomWorkbench(e.deltaY > 0 ? 1.1 : 0.91);
 }, { passive: false });
 
+function toggleBulbBroken(compId) {
+  const c = state.components.find(comp => comp.id === compId);
+  if (!c || c.type !== 'bulb') return;
+  c.broken = !c.broken;
+  playClick(c.broken ? 220 : 760, 0.06);
+  solveCircuit();
+  renderAll();
+  updateInspector();
+  if (state.rightTab === 'mission') renderMissionPanel();
+  showToast(c.broken ? 'จำลองหลอดไฟพัง/ไส้หลอดขาด (วงจรเปิดที่หลอดนี้)' : 'เปลี่ยนหลอดไฟใหม่เรียบร้อยแล้ว');
+}
+
 function toggleSwitch(compId) {
   const c = state.components.find(comp => comp.id === compId);
   if (!c) return;
@@ -5013,16 +5166,21 @@ function updateInspector() {
         </div>
       </div>`;
   } else if (c.type === 'bulb') {
-    title.textContent = 'หลอดไฟ (เลื่อนหรือพิมพ์ค่าความต้านทานไส้หลอด)';
+    title.textContent = c.broken ? 'หลอดไฟ (สถานะ: พัง/ไส้หลอดขาด)' : 'หลอดไฟ (ปรับความต้านทาน หรือทดสอบหลอดพัง)';
     body.innerHTML = `
       <input type="range" id="inspRangeInput" min="2" max="100" step="1" value="${Math.min(100, c.resistance)}"
-        oninput="setCompParam('${c.id}', 'resistance', this.value, 'slider')" />
+        oninput="setCompParam('${c.id}', 'resistance', this.value, 'slider')" ${c.broken ? 'disabled' : ''} />
       <label class="insp-num-wrap" title="พิมพ์ตัวเลขความต้านทานหลอดไฟได้โดยตรง">
         <input type="number" id="inspNumInput" class="insp-num-input" min="0.5" max="10000" step="any" value="${c.resistance}"
           oninput="setCompParam('${c.id}', 'resistance', this.value, 'number')"
-          onchange="setCompParam('${c.id}', 'resistance', this.value, 'commit')" />
+          onchange="setCompParam('${c.id}', 'resistance', this.value, 'commit')" ${c.broken ? 'disabled' : ''} />
         <span class="insp-num-unit">Ω</span>
-      </label>`;
+      </label>
+      <button class="btn-pill ${c.broken ? '' : 'danger'}" style="padding:4px 10px; ${c.broken ? 'background:#059669; border-color:#34d399; color:#fff;' : 'border-color:rgba(248,113,113,0.6); color:#fecaca;'}" onclick="toggleBulbBroken('${c.id}')">
+        ${c.broken
+          ? '<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> เปลี่ยนหลอดใหม่ (ปกติ)'
+          : '<svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg> ทำให้หลอดไฟพัง/ขาด'}
+      </button>`;
   } else if (c.type === 'switch') {
     title.textContent = 'สวิตช์ไฟฟ้า';
     body.innerHTML = `<button class="btn-pill" onclick="toggleSwitch('${c.id}')">
@@ -5377,25 +5535,61 @@ function renderMultimeterModal() {
   else if (m.status === 'reversed') warn.textContent = 'ต่อสลับขั้ว (+/-)';
   else warn.textContent = '';
 
-  // Rotary Knob SVG
-  let rotHtml = `<circle cx="90" cy="90" r="82" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>`;
+  // Precision 3D Rotary Knob SVG with Color-Coded Mode Arcs
+  const rCx = 105, rCy = 105;
+  const rPolar = (radLen, deg) => {
+    const a = (deg - 90) * Math.PI / 180;
+    return { x: rCx + radLen * Math.cos(a), y: rCy + radLen * Math.sin(a) };
+  };
+  const rArc = (radLen, d1, d2) => {
+    const p1 = rPolar(radLen, d1), p2 = rPolar(radLen, d2);
+    return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${radLen} ${radLen} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  };
+
+  let rotHtml = `<defs>
+    <radialGradient id="rotBaseGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d18"/>
+    </radialGradient>
+    <radialGradient id="rotKnobGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+  </defs>`;
+
+  // Outer Dial Plate
+  rotHtml += `<circle cx="${rCx}" cy="${rCy}" r="98" fill="url(#rotBaseGrad)" stroke="#475569" stroke-width="2.5"/>`;
+  rotHtml += `<circle cx="${rCx}" cy="${rCy}" r="93" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
+
+  // Color-coded mode arcs
+  rotHtml += `<path d="${rArc(56, -126, -42)}" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="${rg.group === 'DCV' ? 1 : 0.35}"/>`;
+  rotHtml += `<path d="${rArc(56, -18, 66)}" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round" opacity="${rg.group === 'DCA' ? 1 : 0.35}"/>`;
+  rotHtml += `<path d="${rArc(56, 90, 174)}" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" opacity="${rg.group === 'OHM' ? 1 : 0.35}"/>`;
+
+  // Detent ticks & clickable range labels
   for (const r of MULTIMETER_RANGES) {
-    const rad = (r.angle - 90) * Math.PI / 180;
-    const tx = 90 + 66 * Math.cos(rad);
-    const ty = 90 + 66 * Math.sin(rad);
+    const pTick = rPolar(61, r.angle);
+    const pLbl  = rPolar(78, r.angle);
     const col = r.group === 'DCV' ? '#38bdf8' : (r.group === 'DCA' ? '#fb7185' : (r.group === 'OHM' ? '#4ade80' : '#94a3b8'));
     const isSel = r.id === m.mmRange;
     rotHtml += `<g style="cursor:pointer;" onclick="setMultimeterRange('${m.id}','${r.id}')">
-      <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${isSel ? 11 : 8}" fill="${isSel ? '#facc15' : 'transparent'}"/>
-      <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
-        font-family="Kanit, sans-serif" font-size="8.5" font-weight="700" fill="${isSel ? '#0f172a' : col}">${r.label.replace(' Ω','')}</text>
+      <circle cx="${pTick.x.toFixed(1)}" cy="${pTick.y.toFixed(1)}" r="${isSel ? 3.4 : 2.1}" fill="${isSel ? '#facc15' : col}" opacity="${isSel ? 1 : 0.7}"/>
+      <circle cx="${pLbl.x.toFixed(1)}" cy="${pLbl.y.toFixed(1)}" r="${isSel ? 13 : 10}" fill="${isSel ? '#facc15' : 'transparent'}" ${isSel ? 'stroke="#fef08a" stroke-width="1.5"' : ''}/>
+      <text x="${pLbl.x.toFixed(1)}" y="${pLbl.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+        font-family="Kanit, sans-serif" font-size="${isSel ? 9.5 : 8.8}" font-weight="700" fill="${isSel ? '#0f172a' : col}">${r.label.replace(' Ω','')}</text>
     </g>`;
   }
-  rotHtml += `<circle cx="90" cy="90" r="40" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
-    <g transform="rotate(${rg.angle} 90 90)">
-      <rect x="-8" y="-34" width="16" height="68" rx="7" transform="translate(90,90)" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
-      <polygon points="90,58 85,68 95,68" fill="#facc15"/>
-    </g>`;
+
+  // Sculpted 3D Rotary Knob Center
+  rotHtml += `<circle cx="${rCx}" cy="${rCy}" r="46" fill="url(#rotKnobGrad)" stroke="#64748b" stroke-width="2.2"/>`;
+  rotHtml += `<circle cx="${rCx}" cy="${rCy}" r="41" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+  rotHtml += `<g transform="rotate(${rg.angle} ${rCx} ${rCy})">
+    <rect x="${rCx - 9}" y="${rCy - 39}" width="18" height="78" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="${rCx}" y1="${rCy - 20}" x2="${rCx}" y2="${rCy + 28}" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="${rCx},${rCy - 36} ${rCx - 6},${rCy - 23} ${rCx + 6},${rCy - 23}" fill="#facc15"/>
+    <circle cx="${rCx}" cy="${rCy}" r="4.5" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+  </g>`;
   document.getElementById('mmRotarySvg').innerHTML = rotHtml;
 
   // Range Button Groups
@@ -5860,38 +6054,32 @@ function loadPreset(presetName) {
     addWire(nicr.id, 'b', mm.id, 'neg', '#1e293b');
     showToast('ทดลองเปรียบเทียบลวดทองแดง vs ลวดนิโครม! แตะที่ลวดเพื่อปรับ L, d หรือปิดสวิตช์แล้วปรับมัลติมิเตอร์เป็น Ω');
   } else if (presetName === 'series') {
-    const bat = addComponent('battery', cx - 230, cy + 60, { voltageSetting: 9 });
-    const amm = addComponent('ammeter', cx - 200, cy - 125);
-    const r1  = addComponent('resistor', cx - 10, cy - 120, { resistance: 10 });
-    const r2  = addComponent('resistor', cx + 170, cy - 120, { resistance: 20 });
-    const vol = addComponent('voltmeter', cx + 170, cy + 65);
-    const sw  = addComponent('switch', cx - 30, cy + 145, { closed: true });
-    addWire(bat.id, 'pos', amm.id, '500mA', '#ef4444');
-    addWire(amm.id, 'neg', r1.id, 'a', '#1e293b');
-    addWire(r1.id, 'b', r2.id, 'a', '#2563eb');
-    addWire(r2.id, 'b', sw.id, 'b', '#2563eb');
-    addWire(sw.id, 'a', bat.id, 'neg', '#1e293b');
-    addWire(r2.id, 'a', vol.id, '15V', '#ef4444');
-    addWire(r2.id, 'b', vol.id, 'neg', '#1e293b');
-    showToast('โหลดวงจรอนุกรม (9V, R1=10Ω, R2=20Ω) เรียบร้อย!');
+    const bat = addComponent('battery',   cx - 15,  cy + 215, { voltageSetting: 4.5, rotation: 270 });
+    const sw  = addComponent('switch',    cx - 245, cy + 75,  { closed: true, rotation: 270 });
+    const b1  = addComponent('bulb',      cx - 105, cy - 35,  { resistance: 10 });
+    const b2  = addComponent('bulb',      cx + 125, cy - 35,  { resistance: 15 });
+    const vol = addComponent('voltmeter', cx + 10,  cy - 185);
+    addWire(bat.id, 'pos', sw.id, 'a', '#ef4444');
+    addWire(sw.id,  'b',   b1.id, 'a', '#2563eb');
+    addWire(b1.id,  'b',   b2.id, 'a', '#2563eb');
+    addWire(b2.id,  'b',   bat.id, 'neg', '#1e293b');
+    showToast('โหลดวงจรอนุกรม (4.5V, หลอดไฟ 10Ω + 15Ω) • แตะที่หลอดไฟเพื่อทดสอบหลอดพังได้!');
   } else if (presetName === 'parallel') {
-    const bat = addComponent('battery', cx - 250, cy + 10, { voltageSetting: 6 });
-    const amm = addComponent('ammeter', cx - 190, cy - 155);
-    const j1  = addComponent('junction', cx - 10, cy - 100);
-    const j2  = addComponent('junction', cx - 10, cy + 110);
-    const b1  = addComponent('bulb', cx + 100, cy - 70, { resistance: 10 });
-    const b2  = addComponent('bulb', cx + 100, cy + 80, { resistance: 10 });
-    const vol = addComponent('voltmeter', cx + 255, cy + 10);
-    addWire(bat.id, 'pos', amm.id, '5A', '#ef4444');
-    addWire(amm.id, 'neg', j1.id, 'j', '#ef4444');
-    addWire(j1.id, 'j', b1.id, 'a', '#ef4444');
-    addWire(j1.id, 'j', b2.id, 'a', '#ef4444');
-    addWire(b1.id, 'b', j2.id, 'j', '#1e293b');
-    addWire(b2.id, 'b', j2.id, 'j', '#1e293b');
-    addWire(j2.id, 'j', bat.id, 'neg', '#1e293b');
-    addWire(j1.id, 'j', vol.id, '15V', '#ef4444');
-    addWire(j2.id, 'j', vol.id, 'neg', '#1e293b');
-    showToast('โหลดวงจรขนาน (6V, หลอดไฟ 2 ดวง) เรียบร้อย!');
+    const bat = addComponent('battery',   cx + 20,  cy + 225, { voltageSetting: 6.0, rotation: 270 });
+    const sw  = addComponent('switch',    cx - 255, cy + 75,  { closed: true, rotation: 270 });
+    const j1  = addComponent('junction',  cx - 155, cy - 45);
+    const j2  = addComponent('junction',  cx + 185, cy - 45);
+    const b1  = addComponent('bulb',      cx + 20,  cy - 125, { resistance: 10 });
+    const b2  = addComponent('bulb',      cx + 20,  cy + 35,  { resistance: 15 });
+    const vol = addComponent('voltmeter', cx - 250, cy - 155);
+    addWire(bat.id, 'pos', sw.id, 'a', '#ef4444');
+    addWire(sw.id,  'b',   j1.id, 'j', '#2563eb');
+    addWire(j1.id,  'j',   b1.id, 'a', '#2563eb');
+    addWire(j1.id,  'j',   b2.id, 'a', '#2563eb');
+    addWire(b1.id,  'b',   j2.id, 'j', '#2563eb');
+    addWire(b2.id,  'b',   j2.id, 'j', '#2563eb');
+    addWire(j2.id,  'j',   bat.id, 'neg', '#1e293b');
+    showToast('โหลดวงจรขนาน (6.0V, หลอดไฟ 10Ω // 15Ω) • แตะที่หลอดไฟเพื่อทดสอบหลอดพังได้!');
   }
 
   state.selectedCompId = null;
